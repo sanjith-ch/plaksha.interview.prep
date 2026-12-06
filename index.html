@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plaksha Interview Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study kit, calm and focused, a coach's deck
+   IDEA a fired clay flashcard deck: terracotta band like TerraCool's cones, water blue for answers
+   PICTURE the live drill card at the top: one question large, reveal, timer, next
+   COLOUR white ground, terracotta field, deep clay ink, water blue accent
+   TYPE Archivo 800 titles + Archivo text
+   LAYOUT laptop: title row then drill card beside a progress panel; phone: title, card, controls stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15100e);--ink:light-dark(#1d1916,#f3ece6);--muted:light-dark(#6b5f57,#b9aca2);--clay:light-dark(#b8462a,#de6a44);--band:light-dark(#a9401f,#6e2914);--sand:light-dark(#f7f0ea,#211915);--line:light-dark(#e7dcd2,#3a2d27);--water:light-dark(#1561c9,#79b0ff);--waterbg:light-dark(#eaf2fd,#14243a);--card:light-dark(#ffffff,#1c1512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:19px;letter-spacing:-.01em}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;font-weight:600}
+button:hover{border-color:var(--clay)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+.lead{font-size:17px;max-width:68ch;color:var(--muted);margin:12px 0 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.t-high{background:var(--clay);color:#fff}.t-core{background:var(--waterbg);color:var(--water)}.t-low{background:var(--sand);color:var(--muted);border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.top h1{font-size:clamp(34px,4.6vw,52px);color:#fff}
+.who{margin:10px 0 22px;color:#ffe2d6;font-size:17px}
+.drill{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,34px);box-shadow:0 2px 0 rgba(0,0,0,.15);display:flex;flex-direction:column;gap:16px;min-height:380px}
+.drill .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:36px;padding:4px 12px;border-radius:99px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#dq{font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.2;letter-spacing:-.01em;margin:0}
+#da{background:var(--waterbg);border-radius:12px;padding:16px 18px;font-size:16.5px;display:none}
+#da.on{display:block}
+#da .note{display:block;margin-top:10px;color:var(--muted);font-size:14px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.ctrl .go{background:var(--clay);border-color:var(--clay);color:#fff}
+#timer{font-variant-numeric:tabular-nums;white-space:nowrap}
+#timer.low{color:var(--clay);border-color:var(--clay)}
+.side{display:flex;flex-direction:column;gap:14px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:18px 20px}
+.stat b{display:block;font-size:clamp(30px,3.6vw,44px);font-weight:800;line-height:1}
+.stat span{color:#ffe2d6;font-size:15px}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.22);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;width:0;transition:width .4s}
+.keys{font-size:14px;color:#ffe2d6;margin:0}
+@media(max-width:860px){.top .wrap{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;flex-wrap:wrap}.stat{flex:1 1 180px}}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1>Plaksha interview prep</h1>
+      <p class="who">Sanjith Chellamuthu, BTech Data Science, Economics and Business, Round 1. Practise one card at a time, out loud, in under a minute.</p>
+      <div class="drill" aria-live="polite">
+        <div class="meta">
+          <div class="chips" id="dchips"></div>
+          <span class="tag t-core" id="dcat">Question</span>
+        </div>
+        <p id="dq">Loading…</p>
+        <div id="da"></div>
+        <div class="ctrl">
+          <button class="go" id="reveal">Show answer</button>
+          <button id="next">Next card</button>
+          <button id="timer" title="60 second answer timer">Start 60s</button>
+          <button id="done">Mark practised</button>
+        </div>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="stat"><b id="sq">0 of 0</b><span>interview questions practised</span><div class="bar"><i id="bq"></i></div></div>
+      <div class="stat"><b id="st">0 of 0</b><span>technical topics revised</span><div class="bar"><i id="bt"></i></div></div>
+      <div class="stat"><b>18 Nov to 4 Jan</b><span>Round 1 interview window. Decisions 23 Dec or 6 Jan.</span></div>
+      <p class="keys">Keys: Space shows the answer, right arrow gives the next card, slash jumps to search. Progress is saved in this browser only.</p>
+    </aside>
+  </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
+.nav .scroll{display:flex;gap:6px;overflow-x:auto;flex:1 1 auto}
+.find{position:relative;flex:0 1 360px}
+.find input{width:100%;min-height:44px;border:2px solid var(--clay);border-radius:10px;padding:8px 14px 8px 40px;background:var(--card);color:var(--ink)}
+.find svg{position:absolute;left:12px;top:13px;width:18px;height:18px;stroke:var(--clay)}
+.res{position:absolute;right:0;top:calc(100% + 6px);width:min(560px,90vw);max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:6px;display:none;z-index:20}
+.res.on{display:block}
+.res button{display:block;width:100%;text-align:left;border:0;border-radius:10px;background:none;padding:10px 12px;min-height:auto;font-weight:400}
+.res button:hover,.res button.sel{background:var(--sand)}
+.res b{display:block;font-size:15px;line-height:1.3}
+.res small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.res .kind{font-size:12px;font-weight:700;color:var(--clay);margin-right:6px}
+.res mark{background:var(--waterbg);color:inherit;border-radius:3px;padding:0 2px}
+.res .none{padding:12px;color:var(--muted);font-size:14px}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{box-shadow:0 0 0 4px var(--water)}100%{box-shadow:0 0 0 0 transparent}}
+@media(max-width:900px){.navin{flex-wrap:wrap}.find{flex:1 1 100%;order:-1}.res{left:0;right:auto;width:100%}}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px;white-space:nowrap}
+.nav a:hover{background:var(--sand)}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav" aria-label="Sections"><div class="navin"><div class="find" role="search">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>
+  <input type="search" id="gs" placeholder="Search anything, for example why plaksha, failure, c index" aria-label="Search all questions, topics and activities" autocomplete="off">
+  <div class="res" id="gres" role="listbox"></div>
+</div><div class="scroll">
+  <a href="#glance">At a glance</a><a href="#questions">Question bank</a><a href="#ec">Extracurriculars</a><a href="#technical">Technical revision</a><a href="#innovation">Innovation challenge</a><a href="#facts">Facts to keep straight</a><a href="#plan">Practice plan</a><a href="#sources">Sources</a>
+</div></div></nav>
+
+<style>
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.part{border-top:6px solid var(--clay);background:var(--sand);border-radius:0 0 14px 14px;padding:20px}
+.part p{margin:8px 0 0}
+.part .n{font-size:15px;color:var(--muted);font-weight:600}
+.facts3{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:14px;margin-top:18px}
+.facts3 div{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.facts3 b{display:block;font-size:20px}
+.rules{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.rules div{border-left:4px solid var(--water);padding:4px 0 4px 16px}
+.rules p{margin:6px 0 0}
+@media(max-width:720px){.glance,.rules{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="glance"><div class="wrap">
+  <h2>A friendly 25 to 50 minute conversation in three parts</h2>
+  <p class="lead">Only shortlisted applicants are invited. It is a one on one video call, usually a faculty member with someone from admissions. Every student account says the professor guides you if you think out loud.</p>
+  <div class="glance">
+    <div class="part"><span class="n">Part 1</span><h3>Personal interview</h3><p>Motivations, experiences, aspirations, why DSEB, and your application, especially TerraCool. Expect follow ups on anything you mention.</p></div>
+    <div class="part"><span class="n">Part 2</span><h3>Technical assessment</h3><p>Conceptual math and physics, since you take Math AA HL and Physics HL. They often ask your favourite topic and then dig into it.</p></div>
+    <div class="part"><span class="n">Part 3</span><h3>Innovation challenge</h3><p>An everyday problem; you propose creative solutions. Plaksha says no preparation is needed and there is no right answer.</p></div>
+  </div>
+  <div class="facts3">
+    <div><b>20 Dec 2026</b>Round 1 application deadline</div>
+    <div><b>18 Nov to 4 Jan</b>Round 1 interview window</div>
+    <div><b>23 Dec or 6 Jan</b>Round 1 decision dates</div>
+    <div><b>25 to 100%</b>tuition waivers; about 67% of students get aid</div>
+  </div>
+  <div class="rules">
+    <div><h3>Personal answers: point, proof, point</h3><p>One sentence answer, one specific example or number, one line that ties back. 30 to 60 seconds, then stop and let them ask.</p></div>
+    <div><h3>Technical answers: think out loud</h3><p>Say what you know, what you assume and where you are stuck. If unsure: "I haven't studied that yet, but here is how I would start." Never guess a number.</p></div>
+  </div>
+</div></section>
+
+<style>
+#questions{background:var(--sand)}
+.intent{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.intent div{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--water);border-radius:0 0 12px 12px;padding:16px 18px}
+.intent p{margin:6px 0 0;font-size:15px}
+@media(max-width:820px){.intent{grid-template-columns:minmax(0,1fr)}}
+.qtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 18px}
+.qtools input[type=search]{flex:1 1 240px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--card);color:var(--ink)}
+.switch{display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
+.switch input{width:20px;height:20px;accent-color:var(--clay)}
+.qlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.q.ok{border-color:var(--water)}
+.q h3{font-size:17px;line-height:1.3}
+.q .num{color:var(--clay);margin-right:6px}
+.q .ans{margin:0}
+.q .note{margin:0;font-size:14px;color:var(--muted);border-left:3px solid var(--clay);padding-left:10px}
+.q .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:auto}
+.q label{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;min-height:44px}
+.q label input{width:20px;height:20px;accent-color:var(--water)}
+.hideans .q .ans,.hideans .q .note{display:none}
+.hideans .q.show .ans,.hideans .q.show .note{display:block}
+.q .peek{display:none;min-height:36px;padding:4px 12px;font-size:14px}
+.hideans .q .peek{display:inline-block}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+.q .ans p{margin:0}
+.q .btns{display:flex;gap:8px;flex-wrap:wrap}
+.q .edit{min-height:36px;padding:4px 12px;font-size:14px}
+.edtag{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;color:var(--water);background:var(--waterbg);border-radius:99px;padding:1px 8px;vertical-align:middle}
+textarea.ed{width:100%;font:inherit;font-size:16px;line-height:1.5;border:2px solid var(--water);border-radius:10px;padding:10px 12px;background:var(--card);color:var(--ink);resize:vertical}
+.edrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.edrow .go{background:var(--clay);border-color:var(--clay);color:#fff}
+.q.editing .peek,.q.editing .edit{display:none}
+.hideans .q.editing .ans{display:block}
+.savebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;font-size:14px;color:var(--muted)}
+.say p{margin:0}
+.say .sayedit{min-height:32px;padding:2px 10px;font-size:13px;margin-top:8px;background:transparent}
+@media(max-width:820px){.qlist{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="questions"><div class="wrap">
+  <h2><span id="qn">78</span> likely questions, with answers in your own voice</h2>
+  <p class="lead">Every answer uses only facts from your files and your family's notes, written the way a person talks. Press Edit on any card to put it in your own words. Lines marked CONFIRM need a quick check before you say them. Turn on practice mode to hide answers and test yourself.</p>
+  <div class="intent">
+    <div><h3>Come across broadly</h3><p>You enjoy understanding complex problems, using technology and quantitative analysis to solve them, and working out how solutions create real value. TerraCool is one example, not your whole story.</p></div>
+    <div><h3>Show you like the math</h3><p>Your business side is already clear. Be ready to talk about building a predictive model, how you attack a math problem, and what interests you in probability, statistics and optimization.</p></div>
+    <div><h3>Don't end every answer with a lesson</h3><p>Answer the question asked. Asked how TerraCool works, explain the physics. Asked about basketball, talk about basketball.</p></div>
+  </div>
+  <div class="qtools">
+    <input type="search" id="qs" placeholder="Search by meaning, for example teamwork, failure, c index" aria-label="Search questions">
+    <label class="switch"><input type="checkbox" id="pm"> Practice mode</label>
+  </div>
+  <div class="savebar"><span id="savenote">Edits are saved in this browser.</span><button type="button" id="copyall">Copy all answers</button></div>
+  <div class="chips" id="qchips" style="margin-top:14px"></div>
+  <div class="qlist" id="qlist" style="margin-top:16px"></div>
+</div></section>
+
+<style>
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px;align-items:start}
+.area{display:flex;flex-direction:column;gap:12px}
+.ahead{border-radius:14px;padding:16px 18px;color:#fff}
+.ahead h3{color:#fff;font-size:21px}
+.ahead p{margin:4px 0 0;font-size:14px;opacity:.92}
+.a0{background:var(--clay)}.a1{background:var(--water)}.a2{background:var(--ink);color:var(--bg)}.a2 h3{color:var(--bg)}
+.ahead .bar{background:rgba(255,255,255,.25)}
+.a2 .bar{background:color-mix(in srgb,var(--bg) 30%,transparent)}.a2 .bar i{background:var(--bg)}
+.topic{border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.topic.ok{border-color:var(--water)}
+.topic summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;min-height:44px}
+.topic summary::-webkit-details-marker{display:none}
+.topic summary b{font-size:16px;line-height:1.3}
+.topic summary .tick{color:var(--water);font-weight:800}
+.tbody{padding:0 16px 16px;font-size:15px}
+.tbody ul{margin:0;padding-left:18px}
+.tbody li{margin:3px 0}
+.fx{background:var(--sand);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:15px;overflow-x:auto;white-space:pre-wrap}
+.pq{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.pq .pa{display:none;margin:8px 0 0;background:var(--waterbg);border-radius:8px;padding:10px 12px}
+.pq.open .pa{display:block}
+.pq button{min-height:36px;padding:4px 12px;font-size:14px;margin-top:6px}
+.tbody label{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px;margin-top:10px;min-height:44px}
+.tbody label input{width:20px;height:20px;accent-color:var(--water)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:14px;color:var(--muted);align-items:center}
+@media(max-width:980px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+#ec{border-top:1px solid var(--line)}
+.ecgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.ec{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--card);display:flex;flex-direction:column;gap:8px}
+.ec h3{font-size:19px}
+.ec .role{font-weight:600;color:var(--clay);font-size:15px}
+.ec .when{color:var(--muted);font-size:14px}
+.ec dl{margin:0;display:grid;gap:8px;font-size:15px}
+.ec dt{font-weight:700;font-size:13px;color:var(--muted)}
+.ec dd{margin:0}
+.ec .say{background:var(--waterbg);border-radius:10px;padding:10px 12px;font-size:15px}
+.ec .flag{margin:0;font-size:14px;border-left:3px solid var(--clay);padding-left:10px;color:var(--muted)}
+@media(max-width:1000px){.ecgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.ecgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="ec"><div class="wrap">
+  <h2>Your extracurriculars, explained the way you'd say them</h2>
+  <p class="lead">Grouped the way Plaksha's form groups them: leadership, co curricular and extra curricular. Each card says what the activity is, what you did and what came of it, with a line you can say out loud. Clay notes mark facts that differ between your documents.</p>
+  <div class="chips" id="ecchips" style="margin-top:20px"></div>
+  <div class="ecgrid" id="ecgrid"></div>
+</div></section>
+
+<section class="band" id="technical"><div class="wrap">
+  <h2>Technical revision: every topic, in order of what gets asked</h2>
+  <p class="lead">Built from the IB Math AA HL and Physics HL syllabus, the topics students report being asked at Plaksha, and the basics a DSEB panel may probe. Start with the red tags. Open a topic for what to know, the key formulas and a practice question.</p>
+  <div class="legend"><span><span class="tag t-high">Asked before</span> reported in past Plaksha interviews or tied to your file</span><span><span class="tag t-core">Core</span> standard syllabus, likely follow up</span><span><span class="tag t-low">Lower</span> know the idea only</span></div>
+  <div class="tgrid" id="tgrid"></div>
+</div></section>
+
+<style>
+#innovation{background:var(--sand)}
+.inno{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;margin-top:24px}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 56px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--clay);color:#fff;font-weight:800;display:grid;place-items:center}
+.ex{display:flex;flex-direction:column;gap:12px}
+.ex details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px}
+.ex summary{cursor:pointer;font-weight:800;padding:14px 0;min-height:44px}
+.ex ul{margin:0 0 14px;padding-left:18px}
+.more{margin-top:6px}
+.more ul{columns:2;gap:24px;padding-left:18px;margin:8px 0 0}
+@media(max-width:820px){.inno{grid-template-columns:minmax(0,1fr)}.more ul{columns:1}}
+</style>
+<section class="band" id="innovation"><div class="wrap">
+  <h2>Innovation challenge: a six step method for any problem</h2>
+  <p class="lead">Say the steps out loud so the panel hears how you think. For a DSEB applicant, the edge is steps 4 and 5: who pays, and what number proves it worked.</p>
+  <div class="inno">
+    <ol class="steps">
+      <li><b>Clarify.</b> Who has the problem, and when?</li>
+      <li><b>Find the root cause.</b> Ask why twice.</li>
+      <li><b>Give three ideas.</b> One with no technology, one simple tech, one ambitious.</li>
+      <li><b>Pick one and say why.</b> Cost, speed, who pays.</li>
+      <li><b>Test it in a week.</b> Name the number that shows it worked.</li>
+      <li><b>Name one risk.</b> And how you would handle it.</li>
+    </ol>
+    <div class="ex" id="inno"></div>
+  </div>
+</div></section>
+
+<style>
+.tbl{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--sand);font-size:14px}
+tr:last-child td{border-bottom:0}
+.st-ok{color:var(--water);font-weight:700;white-space:nowrap}.st-c{color:var(--clay);font-weight:700}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;color:var(--muted);font-weight:600}}
+</style>
+<section class="band" id="facts"><div class="wrap">
+  <h2>Say every fact the same way every time</h2>
+  <p class="lead">The panel has read your essay and evidence files. These are the numbers that differ between your documents, and the version to use.</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>Fact</th><th>Say this</th><th>Status</th></tr></thead><tbody id="ftable"></tbody></table></div>
+</div></section>
+
+<style>
+#plan{background:var(--band);color:#fff}
+#plan h2{color:#fff}
+#plan .lead{color:#ffe2d6}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.day{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:16px 18px}
+.day label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.day input{width:22px;height:22px;margin-top:2px;accent-color:#fff;flex:none}
+.day b{display:block;font-size:18px}
+.day.ok{background:rgba(255,255,255,.22)}
+@media(max-width:820px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.days{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="plan"><div class="wrap">
+  <h2>Five days to interview ready</h2>
+  <p class="lead">Tick each day off as you go. On day 5, ask a parent or friend to play the panel and interrupt with follow ups.</p>
+  <div class="days" id="days"></div>
+</div></section>
+
+<style>
+#sources ul{columns:2;gap:28px;padding-left:18px;margin:16px 0 0}
+#sources li{margin:4px 0;break-inside:avoid}
+#sources a{color:var(--water)}
+footer{padding:20px max(5vw,16px) 36px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:700px){#sources ul{columns:1}}
+</style>
+<section class="band" id="sources"><div class="wrap">
+  <h2>Sources</h2>
+  <p class="lead">Interview format and dates from Plaksha's own pages, checked 5 December 2026. Student accounts are individual experiences and may differ from your interview.</p>
+  <ul>
+    <li><a href="https://plaksha.edu.in/admissions/undergraduate/domestic">Plaksha BTech domestic admissions: dates, fees, aid</a></li>
+    <li><a href="https://resources.plaksha.edu.in/documents/Undergraduate_Admissions_Policy.pdf">Plaksha Undergraduate Admissions Policy AY 2026 to 27</a></li>
+    <li><a href="https://plaksha.edu.in/blog/admission-process-at-plaksha-part-2">Plaksha blog: Admissions Process, Part 2</a></li>
+    <li><a href="https://resources.plaksha.edu.in/documents/DSEB_brochure.pdf">DSEB brochure: courses and faculty</a></li>
+    <li><a href="https://plaksha.edu.in/course-details/ug/data-science-business-economics">DSEB program page</a></li>
+    <li><a href="https://nyc1.lr.ggtyler.dev/r/plaksha">r/plaksha student interview accounts</a></li>
+    <li>Your project files: Essay 1 final, requisition form, Common App essay, evidence checklist, TerraCool Hubs Main Doc</li>
+  </ul>
+</div></section>
+<footer>Prepared for Sanjith Chellamuthu's Plaksha University interview, December 2026.</footer>
+
+<script id="edits" type="application/json">{}</script>
+<script>
+{
+const Q=[
+["About you","Tell us about yourself.",`I'm Sanjith. I'm in DP2 at Oakridge in Hyderabad, doing Math AA, Physics and Business Management at HL. I've always liked both the technical side of things and the business side, and a lot of what I've done sits somewhere between the two. With some friends I built TerraCool, a terracotta cooler for classrooms, and last year I did a research internship where we built survival models on breast cancer data. I think what I enjoy most is figuring out how something actually works and then whether it can work for real people. That's a big part of why DSEB caught my attention. Outside of school I play basketball for the school team, I play drums, and I do a lot of photography.`,""],
+["About you","Walk us through your application in two minutes.",`I'd split it into three parts. One is the analytical side: Math and Physics, and the Pharmint internship, where I worked with real genomic data for the first time. Two is building things that could become products, mainly TerraCool, and also a mock startup called SubZeroSleeves in Business Management. Three is working with people: running Hack4Hyd, playing basketball, and teaching at government schools through Humraahi and EduGrow. Looking at all of it together, I don't really want to pick between technology and business, and that's what made me look at DSEB.`,""],
+["About you","Describe yourself in three words.",`Curious, a bit stubborn, and easy to work with. Curious because I like knowing why something works, not just that it does. Stubborn in a good way, I hope: when my Physics IA setup stopped working I spent almost two weeks fixing it instead of changing the experiment. And easy to work with because most of what I've done has been in teams, and I actually enjoy that.`,"Use your own three words if these don't feel like you."],
+["About you","What is something not in your application that we should know?",`Probably how long my Physics IA took. The setup worked perfectly the first time I tried it, and then when I put it back together to collect the real data, it just didn't behave the same way. I stayed back after school for almost two weeks, changing one thing at a time and checking against my old notes, until I got clean data. None of that shows up in the final IA, but it's the part I remember most.`,"Know what was actually wrong with the setup, in case they ask."],
+["About you","How did you hear about Plaksha?",`Through a family friend, actually. He joined Plaksha in 2021, in the very first batch. Since then we've kept hearing about it from him, mostly about how differently things are taught there compared to most colleges in India. And this year our TerraCool team also entered Plaksha's Young Creators League, so I got to know it a bit more that way.`,""],
+["Why Plaksha","Why Plaksha?",`Over DP1 and DP2 I got interested in a lot of different things at once: business, data science, design, engineering, AI. I didn't really want to pick one core subject and drop the rest, and DSEB is one of the few programs where I don't have to choose between math, technology and business. I also like that the first year is a common foundation before you specialize. And honestly, I learn best when I'm actually building something, not just studying it, and that's what Plaksha seems to be built around. Hearing about it from our family friend, and seeing how the first two graduating batches have done, made me take it seriously.`,"Shorter version if you need it: \"What I like is that I don't have to choose between technology, math and business. TerraCool showed me those need very different skills, and I learn best when I'm applying things to a real problem.\""],
+["Why Plaksha","What do you know about how the Plaksha curriculum works?",`From what I've read, it goes in four stages. The first year is about unlearning habits like rote learning and picking up a maker mindset. In second year you choose your major with a faculty advisor and pick a problem area you care about. Third year is about going deeper. And in fourth year you work in a mixed team on a real problem, at a company, a research lab, a nonprofit, or your own startup. The fourth year is the part I find most interesting, because that's where it all gets used.`,"Source: Plaksha's own description of the four years on its BTech application site."],
+["Why Plaksha","Why DSEB and not Computer Science and AI?",`I do like computer science and AI, especially the problem solving. But when I think about the questions I keep coming back to, they're usually about what happens around the technology. How do you estimate demand? Why do people buy one thing and not another? Is this actually worth building? I want the math and coding, but I also want to understand the economics and business side, and DSEB gives me both.`,""],
+["Why Plaksha","Why a BTech and not a BBA or BCom?",`I did think about business degrees, because I enjoy Business Management and economics. But I also want a proper base in math and programming. I don't just want to read an analysis someone else did; I want to know how it was built, what was assumed, and where it might be wrong. A BTech gives me that, and DSEB still keeps the business side.`,""],
+["Why Plaksha","Which DSEB course excites you most?",`Probably the machine learning and forecasting courses. In my internship we built models that predict how long patients survive, and I realized I understood how to run them better than I understood why they work. I'd like to fix that, and to learn how you model things that change over time.`,"Pick the course you genuinely want to talk about. Other options: Game Theory, Experimental Economics, Advanced Statistics, Corporate Strategy."],
+["Why Plaksha","What do you want to do after Plaksha?",`I'm not completely sure yet, and I think that's okay at this point. I know I'm interested in where technology, data and business meet. At first I'd like to work somewhere that uses data to make real decisions, so I can see how that's done properly. Longer term, I'd like to build something of my own, but I don't know which industry yet. That's something I'm hoping to figure out through internships and projects.`,""],
+["Why Plaksha","What will you contribute to Plaksha?",`I like starting things, so I'd probably be the person trying to get a project or a club going early on. I've run a hackathon, so I'd be happy to help with events like that. I've also moved cities a few times, Chicago, Delhi, Hyderabad, so I'm used to being around people from different backgrounds. And I'd bring my drums, if there's a band.`,""],
+["Math and data","What did you enjoy about building a predictive model?",`Honestly, two things. First, getting from 20,000 genes down to 100. We tested each gene on its own to see how strongly it was linked to survival and kept the top 100. Then the Cox model gives each gene a weight, and a patient's risk score is just their gene values times those weights, added up. It was simpler than I expected. Second, the moment it worked. When we split the test patients into high and low risk using that score, the two survival curves really did pull apart. I also found it interesting that most of the data is incomplete. Only 151 of the 1,095 patients died during the study, so for everyone else you only know they lived at least that long, and the methods are designed to still use them.`,"Every number here is from your Pharmint slides. CONFIRM which parts you did and which Ruthvik did."],
+["Math and data","How do you approach a math problem you haven't seen before?",`First I make sure I actually understand what it's asking, because I've lost marks before by solving the wrong thing. Then I try a small or simple case to see if there's a pattern, and I draw it if I can. After that I look for a method I already know that fits. If I'm stuck, I sometimes work backwards from what the answer should look like. And at the end I check if it makes sense, like whether a probability is between 0 and 1.`,"Describe how you really work. If they give you a problem, do this out loud."],
+["Math and data","What do you find interesting about probability and statistics?",`How often your gut feeling is wrong. The one that got me was Bayes' theorem. If a test is 95 percent accurate and a disease is rare, a positive result can still mean only around a 16 percent chance you have it, because most positives come from the much bigger healthy group. I like that a short calculation can change what seemed obvious.`,"Be ready to work through the 16 percent example on the spot."],
+["Math and data","What do you find interesting about optimization?",`That a lot of real decisions are really just finding a maximum or a minimum: the price that brings in the most revenue, the shape that uses the least material. You set the derivative to zero and you get the best point. I also learned recently that training a machine learning model is basically optimization too: you're minimizing the error, usually with gradient descent. I'd like to understand that properly.`,""],
+["Math and data","Which math topic have you enjoyed most in IB, and why?",`Give one topic and one specific moment: a proof, a problem or an idea that clicked for you.`,"CONFIRM. This one has to be genuinely yours; they will follow up."],
+["Math and data","What programming have you done?",`Mostly Python. I did the Python for Everybody courses from the University of Michigan on Coursera, and then used Python in my internship for cleaning the data and building the models. I also built the EduGrow website myself. I'm comfortable with the basics, lists, dictionaries, loops and functions, but I wouldn't call myself an advanced programmer yet.`,"CONFIRM the tools you used in the internship and what the website was built with."],
+["TerraCool","What is TerraCool Hubs, in one minute?",`It's a low energy cooler for classrooms that don't have air conditioning, which I built with two friends, Shrihan and Raghav. It works the same way a matka keeps water cold. A small pump drips water over terracotta cones, a fan pulls hot, dry air through the wet clay, and as the water evaporates it takes heat with it, so cooler air comes out. There's no compressor and no refrigerant. So far we've donated 40 units to government schools, we got a 3,000 dollar grant from Nord Anglia, and we were in the top 7 at Imperial's STEMathon India this year.`,"CONFIRM 40 units donated versus the 42 unit pilot in the team scripts. Say one version only."],
+["TerraCool","Where did the idea come from?",`It came from a couple of things coming together. Shrihan had been visiting government schools for his MYP Personal Project, and he saw classrooms where the fan was on and the windows were open and it was still really hot. He'd also checked AC prices, and they were way beyond what those schools could afford. That stuck with me, because during COVID I'd had to quarantine at our farmhouse, which had a cement sheet roof and no AC, so I knew what that heat felt like. When the three of us started talking about it, someone brought up the matka, how a clay pot keeps water cool without electricity, and we wondered if the same idea could cool a room. We built it together from there.`,"Agree this version with Shrihan and Raghav, so all three of you tell the same origin story if any of you is asked."],
+["TerraCool","How does TerraCool work? Explain the physics.",`A small pump lifts water from a tray and drips it over the terracotta cones. Clay is porous, so the water spreads through it and the outside stays wet. A fan pulls hot, dry air through the cones. When water evaporates, it needs energy, about 2.4 million joules for every kilogram, and it takes that heat from the air, so the air coming out is cooler. Whatever water doesn't evaporate drips back into the tray and gets pumped up again. The limit is what's called the wet bulb temperature: the drier the air, the more it can cool.`,""],
+["TerraCool","What exactly was your role?",`My title was Head of Initiative, and I mostly handled the business side: market research, figuring out who would actually pay, the pilot plan, and the pitches for competitions. I led our Blue Ocean entry. Raghav did most of the design and prototyping and Shrihan did a lot of the outreach, but honestly the roles overlapped a lot, so I know how the unit works too.`,"CONFIRM how you describe Shrihan's and Raghav's roles. Don't claim the CAD, wiring or code unless you did them."],
+["TerraCool","Your first prototypes failed. Why?",`We spent weeks changing the airflow, thinking that was the problem. It turned out the real issue was how much water the clay was absorbing, which decides how wet the surface stays and how much can actually evaporate. Our Physics teacher, Mr Javvadi, helped us understand that, and once we sorted it out, a design finally worked.`,"Your requisition form says firing temperature. They're linked if asked: firing temperature changes how porous the clay is, and porosity changes how much water it absorbs."],
+["TerraCool","How do you know it works? What data do you have?",`We ran three four hour tests in a sunlit room of about 252 square feet, and the temperature dropped by 4 to 7 degrees, using around 8 to 10 litres of water a week. But I'll be honest, we were reading thermometers by hand, so it's a small sample and not very precise. The newer version logs temperature, humidity and water level automatically, which should give us much better data.`,"CONFIRM the trial details with the team."],
+["TerraCool","Does it work in humid weather?",`Not as well, no. Evaporative cooling can only cool the air down to its wet bulb temperature. In dry heat, say 40 degrees and 20 percent humidity, there's a lot of room. In humid weather there's very little. So it really makes sense for hot, dry places, and for the months before the monsoon.`,""],
+["TerraCool","How is it different from a desert cooler?",`The physics is the same. The difference is mostly in how it's built. Desert coolers use plastic bodies and pads that wear out and grow algae. Ours uses fired terracotta, which lasts longer, and if one cone cracks, a local potter can just replace that one. The sensors also mean the pump only runs when it needs to.`,""],
+["TerraCool","Who pays for it?",`That was the hardest question for us. Our first idea was to sell to families, and we quickly realized the families who need it most can't afford it. So now the plan is that schools don't pay. Big companies in India have to spend 2 percent of their profit on CSR, and education and environment both count. So a company sponsors the units, and the students use them.`,""],
+["TerraCool","What are your unit economics?",`These are targets, not actual results yet. In the pilot each unit costs about 30 dollars to make and we'd charge 35. If we scale up with bulk clay and moulds, we think the cost could drop to around 25 and the price to 30.`,""],
+["TerraCool","How big is the market?",`There are about 10.1 lakh government schools in India, so even one unit per school would be roughly 30 million dollars. But I don't think the number of schools is really the limit. The real limit is how many companies we can convince to sponsor it.`,""],
+["TerraCool","What would you do differently if you started again?",`Measure everything from the start. We built and rebuilt for weeks before we really measured anything carefully. If we'd logged temperature and water use from the first prototype, I think we'd have found the water absorption problem much earlier.`,""],
+["TerraCool","Your Common App says it runs without electricity. Is that true?",`Not exactly, no. When we started we called it electricity free because the cooling itself comes from evaporation, not a compressor. But it does use a small fan and a pump, so low energy is the accurate way to describe it.`,"Prepare this one. It's the most likely catch in your file."],
+["TerraCool","What happened at STEMathon?",`It's Imperial College London's STEM challenge for schools in India. We got selected as one of the top 20 from more than 160 projects, presented at the finale in Mumbai in November, and finished in the top 7.`,"Add one real question the judges asked. CONFIRM it."],
+["TerraCool","What is the next step for TerraCool?",`Getting proper data from real classrooms: how much it cools, how much water and power it uses, logged automatically. With that, we can actually approach a CSR sponsor. Longer term we've talked about making the design open source and working with local potters.`,""],
+["TerraCool","How would you use data science to improve TerraCool?",`A few ways. Deciding where to put units, by looking at temperature, humidity and school data together. Checking if it really works, by comparing similar classrooms with and without units. And maybe predicting maintenance: the sensor data could show when a cone is getting clogged before the cooling drops.`,""],
+["Activities","Tell us about a time you led a team.",`I was president of Hack4Hyd this year, a hackathon for high school students in Hyderabad. Two weeks before the event, we lost our venue, and we already had 30 teams registered. My first reaction was to try to fix it myself, so I started calling senior people at companies. That wasn't working fast enough, so I split the contact list across the team and we all chased leads at the same time. We ended up at the Bower School of Entrepreneurship at T Hub, which was actually a better venue, and 10 finalists pitched to the judges.`,"Fix first: 30 teams here, but your requisition form says 40 competitors. Pick one."],
+["Activities","Tell us about your AI research internship.",`In August 2025 I did a research internship with Pharmint, with a partner, Ruthvik Kodury, on breast cancer survival. We used a public dataset called TCGA BRCA. After matching the files we had 1,095 patients and about 20,000 genes. We normalized the genes, kept the 100 most linked to survival, and built two models, a Cox model and a random survival forest, testing them on 25 percent of patients the models never saw. The Cox model got a concordance index of 0.825 on the training data and 0.719 on the test patients, and it split them into high and low risk groups that were clearly different. A couple of the genes it flagged, PXDNL and QPRT, are also linked to worse survival in published studies.`,"Your Common App and requisition form say 0.83. That's the training score rounded. Always give both numbers: 0.825 train, 0.719 test. CONFIRM your exact role versus Ruthvik's."],
+["Activities","What was your Hack4Hyd technology role?",`The year before I was president, I was Head of Technology for Hack4Hyd, when it was held at Microsoft's Hyderabad campus. I handled the technical side: the portals the judges used to score teams, the website and domain, and helping teams with tech problems on the day.`,"CONFIRM which tools the portals were built with."],
+["Activities","Tell us about SubZeroSleeves.",`It was a mock startup for Business Management. The idea was a laptop sleeve lined with phase change material, which absorbs heat as it melts, so it keeps the laptop cooler. I was the CEO, and two friends were COO and CTO. I did the market research and competitor analysis, and worked out how we'd position it in different countries.`,""],
+["Activities","Tell us about your community work.",`I've taught technology skills to kids at government schools through Humraahi and EduGrow, and I built EduGrow's website. One class I remember was fifth graders who wouldn't touch the laptop at first, because they were scared they'd break it. I explained it in Hindi, and slowly they started typing.`,""],
+["Activities","Tell us about Negotium.",`It's a Shark Tank style pitch competition. Our idea was called RED, Real time Edge Detection: using computer vision on traffic cameras to catch violations, with the video processed on the device instead of being sent to a server. The judges asked us a lot about privacy: who sees the footage and how long it's kept. We didn't have great answers to everything, honestly.`,"Don't say top 5; the certificate shows participation."],
+["Activities","What do you do outside academics?",`I play basketball for my school's varsity team. This season we made it to the final of The League, which had around 100 school teams, after beating Gaudium in the semi final. I also play drums; I've done Rockschool up to Grade 4. And I do a lot of photography, mostly at our MUN conferences, where I ended up running the photography team this year.`,"Add your position on court and the result of the final if it's been played."],
+["Internship deep dive","Walk me through your pipeline, step by step.",`Sure. First we cleaned the patient IDs in the gene file and the survival file and kept patients who were in both, which left 1,095. Then we kept only primary tumour samples, so normal tissue didn't get mixed in. We dropped genes with lots of missing values or almost no variation. The values were already log transformed, so we z scored each gene. Then we tested each gene on its own for a link to survival and kept the 100 with the smallest p values. After that we split the patients 75 to 25, keeping the same share of deaths in both sets, fitted a Cox model and a random survival forest on the training set, and evaluated them only on the test set.`,""],
+["Internship deep dive","What is a concordance index, and what was yours?",`It's basically how good the model is at ordering patients by risk. You look at pairs of patients where you know who died first, and check how often the model gave the higher risk score to that person. 0.5 is a coin flip and 1 is perfect. Our Cox model got 0.825 on the training data and 0.719 on the test set. The test number is the one that matters, because the model hadn't seen those patients. 0.72 is clearly better than chance, but the drop from 0.83 tells me it was fitting the training patients a bit too closely.`,"Numbers read from the printout above the chart on your ML Model slide: C index CoxPH (train/test) 0.825 / 0.719. If they quote 0.83 from your application, say it was the training score."],
+["Internship deep dive","What does a Cox coefficient mean?",`Each gene gets a coefficient. If it's positive, higher expression of that gene goes with a higher risk of dying sooner; if it's negative, it goes with living longer. If you take e to the power of the coefficient, you get the hazard ratio. Our top gene, PXDNL, had a coefficient of about 0.125. Because we'd z scored the genes, e to the 0.125 is about 1.13, so one standard deviation more of that gene goes with roughly 13 percent higher risk at any point in time, if everything else stays the same.`,"Practise the e to the 0.125 calculation. It shows you understand the math, not just the code."],
+["Internship deep dive","Why only 151 deaths out of 1,095? Isn't that a problem?",`Most patients were still alive when the data was collected, so we only know they survived at least that long. That's called censoring, and it's normal in cancer data. Methods like Kaplan Meier and Cox models are built to handle it. But yes, it does make things harder. With 100 genes and only 151 deaths, a flexible model like the random survival forest can easily overfit.`,""],
+["Internship deep dive","What is the log rank test, and what did it show?",`It checks whether two survival curves are really different or could just look different by chance. We split the test patients into high and low risk at the median risk score and compared the two groups. The p value was 0.007, so if the model had no real signal, a gap that big would show up less than 1 percent of the time.`,""],
+["Internship deep dive","What would you improve if you did it again?",`The biggest one is something I only understood later. We picked the top 100 genes using all 1,095 patients, before splitting into training and test. So the test patients had already influenced which genes we kept. That's called data leakage, and it can make the test score look better than it really is. Next time I'd pick the genes using only the training set. I'd also use cross validation instead of one split, and maybe a penalized Cox model like lasso, because 100 genes is a lot for 151 deaths.`,"Your methodology slide shows gene selection before the train and test split. If your notebook did the selection after the split, drop the leakage point."],
+["Internship deep dive","Which genes did your model find, and do they make sense?",`The top risk genes were PXDNL, QPRT and PGK1. PXDNL and QPRT are both linked to worse survival in breast cancer in published studies, so that was reassuring. PGK1 is an enzyme in glycolysis, and tumours that are low on oxygen rely more on glycolysis, so it makes sense that it shows up as a risk gene. On the protective side there were genes like LOC286002, HDGFRP3 and SERPINA1. Not everything matched known biology neatly, so I'd treat these as leads, not conclusions.`,"Your slides 11 and 14 describe PKG1, a different gene, as a tumour suppressor. Don't repeat that for PGK1. If you show the deck to anyone, correct those two slides."],
+["Internship deep dive","Cox model or random survival forest: which is better?",`It depends what you want. The Cox model is easy to read: each gene has one number. But it assumes the effects are fairly simple. The random forest can pick up more complicated patterns, but it's hard to explain, and with only 151 deaths it's more likely to overfit. If a doctor is going to use it, I'd lean towards the one they can understand, unless the forest is clearly better on the test data.`,"Know which model scored higher on your test set."],
+["Internship deep dive","What is a p value?",`It's the chance of getting a result at least as extreme as yours if there was actually no effect. A small p value, usually below 0.05, means the result would be surprising if nothing was going on. The catch is when you test lots of things. If you test 20,000 genes, about 1,000 will come out below 0.05 just by chance, so you have to be careful.`,"The multiple testing point is a strong extra if they push."],
+["DSEB cases","How would you estimate demand for TerraCool in Telangana?",`I'd start with the number of government schools in the state and the number of classrooms in each. Then cut that down to classrooms without AC in districts that are hot and dry enough for evaporative cooling to work. Multiply by how many units one classroom needs, which the pilot would tell us. But then the real limit is money: how much CSR funding in the state could go to this each year. I'd sanity check the final number against how many schools actually said yes in the pilot.`,"Say the steps; numbers can be assumptions if you say they are."],
+["DSEB cases","Schools with TerraCool show better attendance. Did TerraCool cause it?",`Not necessarily. The schools that agreed to the pilot might just have more involved headmasters, or be in cooler areas, or the pilot might have run in a month when attendance is normally higher anyway. To really know, I'd compare similar schools, ideally choosing randomly which classrooms get units first, and look at how attendance changed, not just what it was.`,"Use the words: confounding variable, control group, randomization."],
+["DSEB cases","Design an experiment to test whether cooler classrooms improve learning.",`I'd pick similar classrooms in the same schools and randomly give half of them units during a hot month. Then measure temperature, attendance and a short weekly quiz in both groups, before and after. Doing it within the same schools means things like the headmaster or the area are the same for both groups. I'd also think about whether teachers knowing which rooms have units could change how they teach.`,""],
+["DSEB cases","A streaming app wants to predict which users will cancel next month. How would you approach it?",`First I'd pin down what cancel means, say not renewing within 30 days. Then think about what might predict it: how often they watch, whether that's dropping, failed payments, how long they've been subscribed. Split the data into training and test, train a classifier, and check it on the test set. Accuracy can be misleading if only 5 percent of people cancel, so I'd look at how many of the actual cancellers it catches. And then the business question: what do you actually do for the people it flags, and is it worth it?`,"It's similar to your survival analysis: predicting when someone leaves is a survival problem too."],
+["DSEB cases","How would you price a new product?",`I'd try to find out what people actually pay, not just what they say they'd pay. You could offer it at different prices to similar groups and see how many buy at each. That gives you a rough demand curve, and from that you can find the price that brings in the most revenue or profit. I'd also look at what competitors charge and what it costs to make, since that sets the minimum.`,""],
+["DSEB cases","What is an economics idea you find interesting?",`Externalities. Like when someone turns on an AC, they pay their own electricity bill, but they don't pay for the extra strain on the grid at peak hours or the emissions. Everyone else carries that cost. And the market doesn't really account for it unless the government or someone else steps in.`,"Alternatives: price elasticity, game theory, or opportunity cost."],
+["DSEB cases","Mean or median for household income, and why?",`Median. Income is skewed, a few very rich households pull the mean up a lot, so the median gives you a better sense of a typical household.`,""],
+["DSEB cases","Where would you put the next 100 TerraCool units?",`Where the need is highest and where it would actually work. I'd look at peak summer temperatures, humidity, since drier is better for us, how many students are in each classroom, and whether the school has a reliable water supply. Rank the schools on that and start from the top. It's kind of a small mapping problem.`,""],
+["Math","What is your favourite topic in math?",`Probably probability and statistics, because it's how you reason when you can't be sure, and that's most real decisions.`,"Choose on purpose: they will dig into whatever you name. Revise Bayes, distributions and correlation first."],
+["Math","What is the difference between a relation and a function?",`A relation is any set of pairs connecting inputs and outputs. A function is a relation where each input has only one output. So y squared = x is a relation but not a function, because x = 4 gives both y = 2 and y = negative 2. On a graph you can check with the vertical line test.`,""],
+["Math","Give a function that is continuous but not differentiable.",`y = |x| at x = 0. There's no break, so it's continuous, but there's a sharp corner. The slope is negative 1 from the left and 1 from the right, so there isn't one tangent there. Being differentiable means it has to be continuous, but it doesn't work the other way.`,""],
+["Math","What limit defines the derivative?",`f'(x) is the limit, as h goes to 0, of f(x + h) minus f(x), all over h. You're basically taking the slope between two points on the curve and sliding the second point closer and closer, until the secant becomes the tangent.`,""],
+["Math","What is the limit of sin x over x as x goes to 0?",`It's 1, as long as x is in radians. For really small angles, sin x is almost the same as x, which you can see on the unit circle.`,""],
+["Math","Explain Bayes' theorem with an example.",`It's how you update a probability when you get new information: P(A given B) = P(B given A) times P(A), divided by P(B). Say a disease affects 1 percent of people, and a test catches 95 percent of cases but also gives a false positive 5 percent of the time. If you test positive, the chance you actually have it is 0.95 times 0.01, which is 0.0095, divided by the total chance of testing positive, 0.0095 plus 0.0495, which is 0.059. That's only about 16 percent, because the disease is rare, so most positives are false alarms.`,"Practise this calculation until it's smooth."],
+["Math","What does an integral represent?",`Basically adding things up. If you integrate a rate over time, you get the total change, like integrating speed gives you distance. On a graph it's the area under the curve. And the Fundamental Theorem of Calculus says integrating undoes differentiating.`,""],
+["Math","Solve dy/dx = ky.",`You separate the variables, so dy over y equals k dx. Integrating both sides gives ln|y| = kx + C, so y = A e to the kx. It shows up whenever something grows or shrinks in proportion to how big it is: population, compound interest, radioactive decay. Newton's law of cooling works the same way.`,""],
+["Math","Domain and range of 1/(x minus 2), and of the square root of x?",`For 1 over x minus 2, the domain is every real number except 2, and the range is every real number except 0. For the square root of x, the domain is x ≥ 0 and the range is y ≥ 0.`,""],
+["Math","Where are sets used in real life?",`Databases are a good example. If set A is students who took Physics and set B is students who took Economics, the intersection is students who took both, and the union is everyone who took at least one. Filters on a shopping website are basically intersections of sets.`,""],
+["Math","Demand is q = 100 minus 2p. What price maximizes revenue?",`Revenue is price times quantity, so R = 100p minus 2p squared. The derivative is 100 minus 4p. Setting that to zero gives p = 25. The second derivative is negative 4, so it's a maximum. At 25, you sell 50 units and revenue is 1,250.`,"Good DSEB question. Practise it on paper."],
+["Math","What does standard deviation tell you?",`How spread out the data is around the average. For a normal distribution, about 68 percent of values are within one standard deviation and about 95 percent within two.`,""],
+["Math","Correlation versus regression?",`Correlation tells you how strongly two things move together, from negative 1 to 1. Regression fits a line so you can predict one from the other. Neither of them proves one thing causes the other.`,""],
+["Math","Explain e.",`It's about 2.718. You get it from (1 + 1/n) to the power n as n gets really large, which is what happens with continuous compounding. It's special because e to the x is its own derivative.`,""],
+["Physics","Explain evaporative cooling.",`When water evaporates, it's the fastest moving molecules that escape, so the average energy of what's left goes down and it cools. Turning water into vapour takes a lot of energy, the latent heat, about 2.4 million joules per kilogram at room temperature, and that energy comes from the surroundings. Moving air speeds it up by carrying the humid air away.`,"The most likely physics question, because of TerraCool."],
+["Physics","Latent heat versus specific heat?",`Specific heat is the energy to raise 1 kilogram by 1 degree without changing state. Latent heat is the energy to change state, like liquid to gas, without changing temperature. For water, the latent heat of vaporization is much bigger than its specific heat, which is why evaporation cools so well.`,""],
+["Physics","What is Bernoulli's principle?",`Where a fluid moves faster, its pressure is lower. It comes from conservation of energy. You see it with air over an aeroplane wing, or strong wind lifting a roof.`,""],
+["Physics","What is torque?",`It's the turning effect of a force: the force times the perpendicular distance from the pivot, or r cross F. That's why door handles are far from the hinge, you get more turning for the same push.`,""],
+["Physics","Dot product versus cross product, with physics examples?",`The dot product gives a number, |a||b| cos θ. Work is force dot displacement, so only the part of the force along the motion counts. The cross product gives a vector at right angles to both, with size |a||b| sin θ. Torque is r cross F, and the magnetic force on a moving charge is qv cross B.`,""],
+["Physics","Compare Coulomb's law with Newton's law of gravitation.",`They look almost the same: both are inverse square laws, force is proportional to the two quantities multiplied, divided by distance squared. The difference is that charge can be positive or negative, so electric forces can attract or repel, while gravity only attracts. And the electric force is massively stronger, around 10 to the 36 times stronger between two protons.`,""],
+["Physics","Explain Faraday's and Lenz's laws.",`Faraday's law says a changing magnetic flux through a coil induces an emf, proportional to how fast the flux changes. Lenz's law says the induced current flows in the direction that opposes that change, which is really conservation of energy. It's how generators and wireless chargers work.`,"You named magnetism as an interest in your requisition form."],
+["Physics","Explain projectile motion.",`The horizontal and vertical motion are independent. Horizontally the speed stays constant if you ignore air resistance, and vertically it accelerates downward at g. On flat ground the range is v squared sin 2θ over g, which is biggest at 45 degrees. I actually used this in a class project to check whether the car jump in Fast and Furious 7 was physically possible, using frame by frame video analysis.`,"Know the conclusion your project reached."],
+["Physics","What is Pascal's law?",`Pressure applied to a fluid in a closed system spreads equally everywhere. So a small force on a small piston gives a big force on a big piston, because force is pressure times area. The catch is the big piston moves a shorter distance. I used this for a hydraulic arm I 3D printed.`,""],
+["Physics","Why does a fan make you feel cooler if it doesn't cool the air?",`It helps your sweat evaporate faster and blows away the warm layer of air right next to your skin. The air itself isn't any colder; the motor actually adds a tiny bit of heat.`,""],
+["Physics","Power used by an AC versus a small fan?",`A 1.5 ton AC uses roughly 1.5 kilowatts. Power is voltage times current. A small fan and pump use tens of watts, so a small fraction of that.`,"CONFIRM the measured TerraCool wattage before quoting a number."],
+["Physics","Tell us about your Physics IA.",`Research question, method, main result and one limitation, in about a minute.`,"CONFIRM your topic and results; they aren't in your project files."],
+["Curveballs","What is your biggest weakness?",`I tend to try to fix things myself before asking anyone for help. When we lost the Hack4Hyd venue, my first move was to make every call myself, and it only came together once I shared the list with the team. I'm getting better at asking earlier, but I still catch myself doing it.`,""],
+["Curveballs","Tell us about a failure.",`Our first TerraCool prototypes just didn't cool properly. We spent weeks redesigning the airflow before we realized the real problem was how much water the clay was absorbing.`,"Or the Physics IA setup. Say what happened and what you did; you don't need to add a moral."],
+["Curveballs","Tell us about a disagreement with a teammate.",`Use a real one: what each side thought and how it got decided.`,"CONFIRM a story, for example among the three TerraCool founders about the pitch or the design."],
+["Curveballs","If a university abroad admits you, would you still come to Plaksha?",`I'm applying to a few universities abroad as well, yes. But I applied to Plaksha because of DSEB specifically, there aren't many programs that put data science, economics and business together like this, and because of what we've heard about how it teaches. If I get in, it's genuinely an option, and this conversation is part of how I'll decide.`,"Be honest. A lie here is a bigger risk than the honest answer."],
+["Curveballs","You haven't taken the JEE. Why?",`I'm doing the IB Diploma, so I took the SAT instead. I got 1500, with 770 in Math.`,""],
+["Curveballs","Your English grades are lower than your other subjects. Why?",`Literature essays have honestly been my hardest area. I've been writing a lot more this year, for applications and for IB, and I think it's improving.`,"Only if asked. Keep it short."],
+["Curveballs","What did you change your mind about recently?",`What leadership actually looks like. I used to think it meant having the idea and keeping control of the plan. Running Hack4Hyd showed me it's more about deciding who does what and then trusting them to do it.`,""],
+["Curveballs","What are you reading, or what news have you followed?",`I read Liftoff by Eric Berger, about the early years of SpaceX. What stuck with me was that the physics was almost the easy part; the hard part was building rockets with very little money while things kept blowing up.`,"For news, pick one story you actually read and can talk about for two minutes."],
+["Curveballs","Will AI replace data scientists? What's an ethical problem with AI?",`I think AI will take over parts of the job, like writing code or cleaning data. But someone still has to decide what question to ask, check whether the data is biased, and figure out what the result actually means. On ethics, privacy is the one I've thought about most. In Negotium, our traffic camera idea worked better with more data, but the people on camera never agreed to be tracked.`,""],
+["Curveballs","Why should we admit you?",`I think I'd make good use of the way Plaksha teaches. I like problems where you need to both analyze and build. I've worked with real genomic data, built a cooler with my friends that's now in government schools, and kept a hackathon running after we lost our venue. DSEB is the kind of program where all of that comes together.`,""],
+["Curveballs","Do you have any questions for us?",`I'd like to know how early DSEB students get to work with real datasets or industry projects. And can you do the Technology Entrepreneurship minor alongside DSEB? I'm also curious what the fourth year projects usually look like for DSEB students.`,"Always say yes and ask two. If your interviewer is a professor, ask about their research."]
+];
+const T=[
+{a:"Mathematics",d:"Math AA HL. Most asked: functions, calculus, probability.",items:[
+["Functions","high",["Relation versus function; vertical line test","Domain and range, including restrictions","Composite and inverse functions; one to one","Graph transformations; odd and even functions","Asymptotes of rational functions"],"(f∘g)(x) = f(g(x))\nf⁻¹ exists only if f is one to one","Is y² = x a function?","No. x = 4 gives y = 2 and y = negative 2, so one input has two outputs."],
+["Limits and continuity","high",["Meaning of a limit; one sided limits","Three conditions for continuity at a point","Continuous but not differentiable: |x| at 0","Standard limit sin x / x → 1","L'Hôpital's rule (HL)"],"f continuous at a ⇔ lim x→a f(x) = f(a)","Is every continuous function differentiable?","No. |x| is continuous at 0 but has a corner there. Differentiable does imply continuous."],
+["Differentiation","high",["First principles definition","Power, product, quotient and chain rules","Derivatives of eˣ, ln x, sin, cos, tan","Implicit differentiation and related rates (HL)","Tangents, normals, stationary points, second derivative test","Optimisation and kinematics"],"f'(x) = lim h→0 [f(x+h) minus f(x)] / h\n(uv)' = u'v + uv'   (f(g(x)))' = f'(g(x))·g'(x)","Demand q = 100 minus 2p. Which price maximizes revenue?","R = 100p minus 2p². R' = 100 minus 4p = 0, so p = 25, q = 50, R = 1,250. R'' = negative 4 confirms a maximum."],
+["Integration","high",["Antiderivatives and the constant","Definite integral as signed area","Fundamental Theorem of Calculus","Substitution; integration by parts (HL)","Area between curves; volumes of revolution (HL)","Displacement versus distance from velocity"],"∫ₐᵇ f(x) dx = F(b) minus F(a)","Evaluate the integral of 2x from 0 to 3.","x² from 0 to 3 = 9. It is the area of a triangle with base 3 and height 6."],
+["Differential equations","high",["Separating variables","dy/dx = ky gives exponential growth and decay","Newton's law of cooling","Logistic growth model","Euler's method and slope fields (HL)"],"dy/dx = ky  ⇒  y = Ae^(kx)\ndT/dt = negative k (T minus T_room)","A hot drink cools from 80 to 50 degrees in a 20 degree room. What shape is the curve?","Exponential decay of the gap to room temperature: the drink cools fast at first, then slower, approaching 20 but never passing it."],
+["Probability and Bayes","high",["Sample space, Venn and tree diagrams","Conditional probability","Independent versus mutually exclusive events","Bayes' theorem with a real example"],"P(A|B) = P(A ∩ B) / P(B)\nP(A|B) = P(B|A)·P(A) / P(B)","A test is 95% accurate for a disease that affects 1% of people. You test positive. Chance you have it?","0.0095 / (0.0095 + 0.0495) ≈ 16%. Most positives are false alarms because the disease is rare."],
+["Distributions and expected value","high",["Discrete random variables; E(X) and Var(X)","Binomial distribution: when to use it","Normal distribution, z scores, 68 95 99.7 rule","Continuous probability density functions (HL)"],"E(X) = Σ x·P(x)\nBinomial: P(X = r) = nCr pʳ (1 minus p)ⁿ⁻ʳ\nz = (x minus μ) / σ","What is the expected value of one roll of a fair die?","(1+2+3+4+5+6)/6 = 3.5. You never roll 3.5; it is the long run average."],
+["Statistics and regression","high",["Mean, median, mode; when median is better","Standard deviation, IQR, outliers (1.5 × IQR)","Pearson r and Spearman's rank","Least squares regression line; interpolation versus extrapolation","Sampling methods and bias"],"r ranges from negative 1 to 1\nOutlier: below Q1 minus 1.5·IQR or above Q3 + 1.5·IQR","Ice cream sales and drowning deaths are correlated. Does ice cream cause drowning?","No. Hot weather drives both. That hidden third variable is a confounder."],
+["Vectors","high",["Magnitude and unit vectors","Dot product and the angle between vectors","Perpendicular when dot product = 0","Cross product and area (HL)","Equations of lines and planes (HL)"],"a·b = |a||b| cos θ\n|a × b| = |a||b| sin θ","Are (2, 1) and (1, negative 2) perpendicular?","Dot product = 2 minus 2 = 0, so yes."],
+["Exponentials and logarithms","core",["Laws of exponents and logs","e and natural log","Change of base","Solving exponential equations; compound interest"],"log(ab) = log a + log b\nA = P(1 + r/n)^(nt)","How long does money take to double at 7% a year?","ln 2 / ln 1.07 ≈ 10.2 years. The rule of 72 gives 72/7 ≈ 10."],
+["Sequences and series","core",["Arithmetic and geometric sequences and sums","Sum to infinity when |r| < 1","Binomial theorem","Maclaurin series (HL)"],"Sₙ = n/2 (2a + (n minus 1)d)\nS∞ = a / (1 minus r)","Sum 1 + 1/2 + 1/4 + … forever.","a = 1, r = 1/2, so S∞ = 1 / (1/2) = 2."],
+["Trigonometry","core",["Radians and the unit circle","sin² + cos² = 1; double angle identities","Compound angle identities (HL)","Graphs of sin, cos, tan; amplitude and period","Sine and cosine rules"],"sin 2θ = 2 sin θ cos θ\na² = b² + c² minus 2bc cos A","Why do we use radians in calculus?","The derivative of sin x is cos x only when x is in radians. In degrees an extra factor π/180 appears."],
+["Sets and counting","core",["Union, intersection, complement","Venn diagrams in real life (databases, customers)","Permutations versus combinations"],"nCr = n! / (r!(n minus r)!)\nnPr = n! / (n minus r)!","How many 3 person teams can be chosen from 10 students?","10C3 = 120. Order does not matter, so it is a combination."],
+["Complex numbers","low",["Cartesian, polar and Euler form","De Moivre's theorem","Roots of unity"],"z = r e^(iθ) = r(cos θ + i sin θ)","Where are complex numbers used in real life?","AC circuits and signal processing, where they represent waves with a size and a phase."],
+["Proof","low",["Proof by induction","Proof by contradiction","Counterexample"],"","Sketch why √2 is irrational.","Assume √2 = a/b in lowest terms. Then a² = 2b², so a is even, then b is even, contradicting lowest terms."]
+]},
+{a:"Physics",d:"Physics HL. Most asked: mechanics, fields, fluids, and heat because of TerraCool.",items:[
+["Thermal physics and evaporative cooling","high",["Temperature versus internal energy","Specific heat: Q = mcΔT","Latent heat: Q = mL; why evaporation cools","Conduction, convection, radiation in a room","Wet bulb temperature as the cooling limit","Stefan Boltzmann law and the greenhouse effect"],"Q = mcΔT   Q = mL\nL(vaporization of water) ≈ 2.26 MJ/kg at 100 °C, about 2.4 MJ/kg at room temperature","Why does water in a clay matka stay cool?","Water seeps through the porous clay and evaporates from the outside. Evaporation takes latent heat from the pot and the water inside, so they cool."],
+["Fluids","high",["Pressure p = F/A and p = ρgh","Pascal's principle (hydraulics)","Archimedes and buoyancy","Continuity equation","Bernoulli's principle"],"p = ρgh   A₁v₁ = A₂v₂\np + ½ρv² + ρgh = constant","Why does a shower curtain move inward when the shower is on?","Moving air and water inside lower the pressure there (Bernoulli), so higher outside pressure pushes the curtain in."],
+["Rigid bodies and torque","high",["Torque τ = rF sin θ","Rotational equilibrium","Moment of inertia","Conservation of angular momentum"],"τ = r × F   L = Iω","Why does a skater spin faster when she pulls her arms in?","Angular momentum Iω is conserved. Pulling arms in lowers I, so ω rises."],
+["Gravitational and electric fields","high",["Newton's law of gravitation","Coulomb's law","Field strength and potential","Inverse square laws compared","Orbits and escape speed (HL)"],"F = Gm₁m₂/r²   F = kq₁q₂/r²","Compare gravity and the electric force.","Both inverse square. Charge can be positive or negative so electric forces attract or repel; gravity only attracts and is about 10³⁶ times weaker between two protons."],
+["Kinematics and projectiles","high",["SUVAT equations","Displacement, velocity, acceleration graphs","Independence of horizontal and vertical motion","Range and the 45 degree maximum"],"v = u + at   s = ut + ½at²\nv² = u² + 2as   R = v² sin 2θ / g","A ball is thrown horizontally and another is dropped at the same time from the same height. Which lands first?","Both together. Horizontal speed does not affect vertical motion."],
+["Forces and momentum","core",["Newton's three laws; free body diagrams","Friction and terminal velocity","Conservation of momentum","Impulse = change in momentum = area under force time graph"],"F = ma   p = mv   FΔt = Δp","Why do airbags reduce injury?","They increase the stopping time, so the same change in momentum needs a smaller force."],
+["Work, energy and power","core",["Work W = Fs cos θ","Kinetic and gravitational potential energy","Conservation of energy","Power and efficiency"],"W = Fs cos θ   Eₖ = ½mv²   P = W/t = Fv\nefficiency = useful out / total in","A 1.5 kW AC runs 6 hours a day. Energy used?","1.5 × 6 = 9 kWh, about 9 units of electricity a day."],
+["Thermodynamics (HL)","core",["Ideal gas law and kinetic theory","First law: ΔU = Q minus W","Entropy and the second law","Heat engines, refrigerators and heat pumps"],"pV = nRT   ΔU = Q minus W\nCarnot efficiency = 1 minus T_cold / T_hot","How does an AC move heat from a cool room to the hot outdoors?","A compressor does work on a refrigerant: it evaporates inside (absorbing heat) and condenses outside (releasing it). Moving heat that way needs work, which is why ACs use so much power."],
+["Electric circuits","core",["Current, potential difference, resistance","Ohm's law and resistivity","Series and parallel","Power: P = VI = I²R","EMF and internal resistance"],"V = IR   P = VI = I²R = V²/R\nR = ρL/A","Why are house appliances wired in parallel?","Each gets the full mains voltage and can be switched on or off without affecting the others."],
+["Magnetism and induction","core",["Force on a moving charge and on a wire","Faraday's law","Lenz's law","Generators and transformers"],"F = qvB sin θ   F = BIL sin θ\nε = negative N dΦ/dt","Why does a magnet fall slowly through a copper pipe?","The falling magnet induces eddy currents in the pipe; by Lenz's law they create a field that opposes its motion."],
+["Waves and oscillations","core",["Simple harmonic motion","Wave equation v = fλ","Interference, diffraction, standing waves","Doppler effect"],"v = fλ   a = negative ω²x","Why does an ambulance siren drop in pitch as it passes?","Doppler effect: waves bunch up ahead of the source and spread out behind it."],
+["Nuclear and quantum","low",["Radioactive decay and half life","Fission and fusion","Photoelectric effect"],"N = N₀ e^(negative λt)   T½ = ln 2 / λ","How is half life linked to math?","Decay is exponential, the same dy/dx = ky equation with negative k."]
+]},
+{a:"Data, economics and business",d:"What a DSEB panel may probe beyond IB. Survival analysis and p values come straight from your internship, so expect depth there.",items:[
+["Survival analysis (your internship)","high",["Censoring: patients still alive at the end of the study","Kaplan Meier curve: share still alive over time","Log rank test: do two survival curves really differ?","Cox proportional hazards model; hazard ratio = e^coefficient","Concordance index: does the model rank risk correctly?","Train and test split, stratification, overfitting, data leakage"],"Cox: h(t) = h₀(t) · e^(β₁x₁ + β₂x₂ + …)\nHazard ratio = e^β\nKaplan Meier: S(t) = product of (1 minus deaths ÷ number at risk) at each death time","A gene has a Cox coefficient of 0.125 on z scored data. What does it mean?","Hazard ratio e^0.125 ≈ 1.13: each 1 standard deviation increase in expression goes with about 13% higher risk at any moment, other genes held fixed."],
+["p values and hypothesis tests","high",["Null and alternative hypotheses","What a p value is and is not","Significance level 0.05; type I and type II errors","Multiple testing: why testing 20,000 genes needs care","Chi squared test for independence (IB)"],"p value = P(result at least this extreme | no real effect)","You test 20,000 genes at p < 0.05 and none truly matter. About how many look significant?","About 1,000 (5% of 20,000), all false positives."],
+["Experiments and causation","high",["Correlation versus causation","Confounding variables","Control groups and randomization","A/B tests; why sample size matters"],"","How would you test if a new canteen layout cuts waiting time?","Run old and new layouts on randomly chosen days, measure average wait at peak, and compare over enough days to rule out chance."],
+["Data science basics","high",["What data science is: question, data, model, decision","Supervised versus unsupervised learning","Regression versus classification","Training and test sets; overfitting","Bias in data; accuracy, precision, recall","Your internship: Cox model, random forest, concordance index"],"","What is overfitting?","When a model learns the noise in its training data, so it scores well there but poorly on new data. A test set catches it."],
+["Core economics","high",["Supply and demand; equilibrium price","Price elasticity of demand","Opportunity cost and marginal thinking","Externalities and market failure","Inflation and GDP basics"],"PED = % change in quantity demanded / % change in price","If clay prices rise, what happens to TerraCool's price and sales?","Costs rise, so supply shifts left: price tends to rise and quantity sold falls. How much depends on how price sensitive buyers are."],
+["Business concepts","core",["Break even and margins","Fixed versus variable costs","Marketing mix","Stakeholders and CSR","User versus buyer"],"Break even units = fixed costs / (price minus variable cost per unit)","Example numbers: fixed costs 1,000 dollars, price 35, variable cost 30. Break even?","1,000 / 5 = 200 units. These are practice numbers, not TerraCool's real costs."],
+["Programming and algorithms","core",["Python basics: lists, dictionaries, loops, functions","What an algorithm is","Linear versus binary search","Sorting; Big O intuition"],"Binary search: about log₂(n) steps","How many steps does binary search need for 1,000 sorted items?","About 10, since 2¹⁰ = 1,024. Linear search could take 1,000."],
+["Current affairs to know","core",["Heatwaves and India's rising cooling demand","India Cooling Action Plan","The 2% CSR rule for large companies","AI in India: jobs, privacy, regulation"],"","Why does cooling matter for India's power grid?","Cooling drives the summer peak in electricity demand, and the grid must be built for its peak hour."]
+]}
+];
+const EC=[
+["Leadership","TerraCool Hubs","Cofounder and Head of Initiative","Grades 11 and 12, about 10 hours a week",`A low energy cooling unit for classrooms and homes without air conditioning, built with Shrihan and Raghav. Water is pumped over terracotta cones and a small fan pulls hot dry air through the wet clay, so evaporation cools the air. No compressor, no refrigerant.`,`Led the business side: market research, the business model (a CSR sponsor pays, the school uses it), pilot planning and the competition pitches. Team lead for the Blue Ocean entry.`,`40 units donated to government schools. 3,000 dollar Nord Anglia Education grant. Blue Ocean top 500 of more than 23,000. Imperial STEMathon India 2026: top 20 of 160+ projects, then top 7 at the Mumbai finale. Cleared Round 1 of Plaksha's Young Creators League 2026. Also entered The Earth Prize and the Diamond Challenge.`,`"It works like a matka: water seeps through the clay, evaporates and carries heat away, and a small fan pushes that cooler air into the room."`,`Units: 40 donated in your essay, 42 unit pilot in the team scripts. Say "low energy", never "electricity free".`],
+["Leadership","Hack4Hyd","Head of Technology (Grade 11), President (Grade 12)","2025 and 2026",`A hackathon for high school students in Hyderabad (hack4hyd.in). The 2025 edition was at Microsoft's Hyderabad campus; the 2026 edition at the Bower School of Entrepreneurship, T Hub.`,`2025: built and ran the evaluation portals judges used to score teams, the domain and website systems, and tech support for competing teams. 2026: ran partnerships, sponsors, venue and a team of more than 20; when the venue fell through two weeks before the event, split the contact list across the team and found a new one.`,`30 registered teams narrowed to 10 finalists who pitched to experienced judges. First place: Future Minds Vedika, Rs 10,000. Total prizes Rs 17,000.`,`"Two weeks out we lost our venue with 30 teams registered, and we ended up at T Hub, which was better than what we lost."`,`Common App says 50 participants and the requisition form says 40 competitors. Settle one number. No proof yet of the 2025 Head of Technology role.`],
+["Leadership","SubZeroSleeves","CEO of a mock startup","Grade 11, Business Management",`A laptop sleeve lined with phase change material, which absorbs heat as it melts, to keep laptops cooler during use and travel.`,`Did the market research and competitor analysis, worked out positioning for different countries, and pulled the business plan together, with friends as COO and CTO. Presented every slide of the pitch.`,`A complete business plan with a clear value proposition.`,`"Most sleeves protect a laptop from knocks, not heat. Ours used phase change material to soak up heat."`,`Some slides say the design is patented. Don't say patented unless it is.`],
+["Co curricular","Pharmint AI Research Internship","Research intern, with Ruthvik Kodury","August 2025, about 8 weeks",`Breast cancer survival analysis on the TCGA BRCA dataset: clinical and gene expression data from breast cancer patients.`,`Cleaned and matched the data to 1,095 patients and about 20,000 genes, z scored each gene, kept the 100 genes most linked to survival, then built a Cox model and a random survival forest with a 75 to 25 stratified split, and drew Kaplan Meier curves for high and low risk groups.`,`Cox model concordance index 0.825 on training data and 0.719 on the test set. Test set log rank p value 0.007. Top risk genes: PXDNL, QPRT and PGK1.`,`"We had about 20,000 genes and narrowed them down to 100, then built a risk score from them."`,`Applications say 0.83, which is the training score. Requisition form says Grade 10. Slides 11 and 14 describe the wrong gene for PGK1.`],
+["Co curricular","Blue Ocean Student Entrepreneur Competition","Team lead","Grade 11",`A global student entrepreneurship competition built on Blue Ocean Strategy: creating new market space instead of competing in a crowded one.`,`Built TerraCool's business model canvas, market analysis and pitch video, and completed the Blue Ocean entrepreneurs course.`,`Top 500 out of more than 23,000.`,`"We pitched TerraCool there, and I led the business model and the pitch video."`,`Your form and essay say 23,000 teams; the certificate says over 23,000 students from 173 countries.`],
+["Co curricular","Imperial STEMathon India 2026","Finalist, TerraCool team","November 2026",`Imperial College London's STEM innovation challenge for schools in India. The finale was held in Mumbai on 21 and 22 November.`,`Presented the pilot, market and business model parts of the TerraCool pitch and answered judges' questions on them.`,`Top 20 finalist from more than 160 projects, then top 7 at the finale.`,`Describe one real question the judges asked you.`,`Proof of the top 7 result isn't in your evidence files yet. CONFIRM what the judges actually asked.`],
+["Co curricular","Negotium Pitch Competition","Project lead and pitcher","Grade 11",`A Shark Tank style pitch competition on AI ideas.`,`Pitched RED, Real time Edge Detection: computer vision on traffic cameras that detects violations, with the video processed on the device rather than sent to a server. Refined the idea through three rounds using teachers' feedback.`,`Reached the final round and pitched to a full judging panel.`,`"The hardest questions were about privacy: who sees the footage and how long it's kept."`,`The certificate shows participation. Don't call it top 5.`],
+["Co curricular","Hydraulic arm","Builder, with Samarth","School physics exhibition (theme Khoj)",`A robotic arm moved by fluid pressure, based on Pascal's law.`,`Designed it, had the parts 3D printed, assembled and tested it. It didn't work the first few times, so he kept troubleshooting until it did.`,`Presented at the exhibition, explaining how hydraulic systems work.`,`"A small push on a small syringe makes a bigger force on a bigger one, because the pressure is the same everywhere in the fluid."`,`The form says Fusion 360 and Week Without Walls; the photos show the Khoj physics exhibition.`],
+["Co curricular","Design Championship","Competitor","Grades 6, 8, 11 and 12",`A national design competition.`,`App interface design in Grade 6; 3D modelling in Grade 8; AstroGarden Habitat (2025, made without AI) and Terracooler (2026, modelled in Blender).`,`2nd place nationwide in Grade 6 app design and in Grade 8 3D design.`,`"I've been doing 3D design competitions since middle school."`,`Results for 2025 and 2026 aren't recorded. Photo of the physical trophies still pending.`],
+["Co curricular","Wharton Business Analytics Specialization","Online learner (Coursera)","Grade 11",`Wharton's five part course on using data for business decisions.`,`Completed Customer Analytics, Operations Analytics, People Analytics, Accounting Analytics and the Capstone.`,`Specialization certificate.`,`"It was my first proper look at how companies actually use data to make decisions."`,``],
+["Co curricular","Python for Everybody","Online learner (University of Michigan, Coursera)","Grades 10 and 11",`The University of Michigan's Python specialization.`,`Learned Python from the basics through data structures like lists and dictionaries, and used Python in the Pharmint internship.`,`Specialization certificate, including Python Data Structures.`,`"Python is what I used for the data cleaning and models in my internship."`,``],
+["Co curricular","Youth Leadership Bootcamp","Participant","2024, 3 days",`An intensive leadership bootcamp in Hyderabad led by Professor Wendeline De Zan, former MIT Sloan faculty.`,`Worked on problem framing, managing cross functional teams and decision frameworks.`,`Leadership certificate.`,`"It was a three day bootcamp run by a former MIT Sloan professor, mostly working in teams on problems."`,``],
+["Co curricular","Plaksha Young Creators League 2026","TerraCool team","November 2026",`Plaksha's hands on innovation challenge for Classes 8 to 12, where teams build a prototype for a real problem.`,`Wrote the Round 1 submission with the team and joined the online interview round on 27 November.`,`Cleared Round 1 and was selected for the interview round.`,`"We entered TerraCool under the energy theme."`,`Round 2 result not recorded. CONFIRM before the interview, since the panel may know.`],
+["Extra curricular","Humraahi","Head of Technology","Grade 11, about 5 hours a week",`A student run weekend teaching programme for government school children.`,`Built and ran the tech systems for reaching students and tracking mentorship, and taught sessions.`,`Mentorship and academic support for government school students.`,`"I'd go in on weekends; a lot of it was getting kids comfortable with computers."`,`Common App says over 100 students; the requisition form says over 500. Pick one. A photo of you at an event is still pending.`],
+["Extra curricular","EduGrow","Head of Technology","Grade 12, about 4 hours a week",`A student initiative supporting education in government schools, funded by a 22,000 dollar Nord Anglia grant.`,`Built the EduGrow website himself, leads the technology side, recruits volunteers and teaches technology skills in classrooms.`,`Running across government schools in Hyderabad.`,`"One class of fifth graders wouldn't touch a laptop because they thought it would break. I explained it in Hindi and they started typing."`,`Your form says 6 schools; the EduGrow flyer says 7.`],
+["Extra curricular","CASnival: Lucky Charms stall","Student entrepreneur","Three years",`The school's charity fair.`,`Ran a stall at the fair three years in a row.`,`Money raised for charity.`,`Describe what you sold and how you priced it.`,`CONFIRM what the stall sold and how much it raised; that isn't in your files yet.`],
+["Extra curricular","Varsity basketball","Varsity player","CONFIRM years played",`The school's varsity team in The League, a competition of about 100 school teams.`,`Plays for the varsity team through the season.`,`Reached the final after beating Gaudium in the semi final.`,`Talk about the game itself: your position, the semi final against Gaudium, and the final.`,`Add your position, years played and the final's result. Basketball isn't yet a row on the Plaksha form.`],
+["Extra curricular","Model United Nations","Delegate, then photographer, then Director of Photography","Grades 9 to 12",`School MUN conferences: OakMUN and OakJMUN.`,`Delegate of Sweden (OakMUN 2024) and Ukraine (OakMUN 2025). Then press photography, and Director of Photography for OakMUN 2026, leading more than 30 photographers, assigning committee coverage and choosing the photography awards.`,`Best Photographer, OakJMUN (Oct to Nov 2025). Outstanding Photojournalist, OakMUN (Aug 2025). Honourable Mention, OakJMUN (Nov 2024).`,`"I went from debating as a delegate to running the team that photographs the whole conference."`,`Your form says Best Photographer at OakJMUN 2026 and OakMUN 2025; the certificates read as listed here.`],
+["Extra curricular","Drums and keyboard","Drummer","Grades 8 to 12",`Formal music grades, mainly at Muzigal Academy, Hyderabad.`,`Trinity Grade 1 drums with distinction, Rockschool Grade 3 and Grade 4 drums with merit, and earlier Trinity Grade 2 keyboard with distinction. Plays at school showcases and open mic nights.`,`Graded certificates and live performances.`,`Talk about the music: what you like to play and what's hardest about it.`,`No proof yet of the Best Drummer of the Month award; don't lead with it.`],
+["Extra curricular","TEDx","Designer (Grade 11) and translator","Grades 11 and 12",`TEDx events, plus TED's volunteer translation programme.`,`Designed visual assets and branding for a TEDx event, and captioned and translated TEDx talks so more people can follow them.`,`Official event visuals; published subtitles.`,`"I captioned TEDx talks, which takes a lot longer than you'd think."`,`Proof of the captioning work isn't in your evidence yet.`],
+["Extra curricular","Ignite school magazine","Artist","Grade 11",`The school's student magazine.`,`Drew original illustrations for it.`,`Published in Vol. 5 Issue 1 (two drawings) and Issue 3 (one).`,`Describe one of the drawings.`,`Your form says three consecutive issues; the pages show Issues 1 and 3.`],
+["Extra curricular","Other activities","Various","Grades 8 to 12",`Smaller activities worth knowing in case they come up.`,`President of The Forum Debate Club (Grade 12, about 30 members). 4th place in the IB segment of the CAScadence photography contest (Grade 11). Marketing team for the Navrang cultural fest (Grade 11). Volunteer writer of practice question papers for Esha Summer School NGO (Grade 8). AI and machine learning workshop at World Technocon, BITS Hyderabad (Grade 10).`,`Certificates for each.`,`Keep these short if asked.`,`The debate club was removed from your Plaksha activity list, so don't bring it up unless asked.`]
+];
+const INNO=[
+["Long queues at the campus mess at lunch",["Clarify: queues peak at 1 PM at the serving counter.","Root cause: everyone leaves class at once; serving is the slowest step.","Ideas: stagger class end times by 10 minutes; preorder through a simple form; a live queue display on phones.","Pick: live display. Cheap, and people decide for themselves.","Test: time average peak wait for a week before and after.","Risk: everyone sees a short queue and comes at once, so show predicted wait, not current length."]],
+["Food waste in a hostel mess",["Root cause: cooks don't know how many will eat; students take more than they finish.","Ideas: smaller default portions with free seconds; a one tap check in for meals; weigh waste daily and forecast demand from check ins, weather and exam days.","Pick: check ins plus forecasting. A data problem, which suits DSEB.","Test: kilograms wasted per day for two weeks before and after."]],
+["Students lose focus because of phones in class",["Clarify: notifications or habit?","Ideas: phone baskets at the door; a class mode that silences notifications on campus WiFi; use the phone for part of the lesson.","Test: count phone pickups in a sample class before and after, and ask students how focused they felt."]]
+];
+const MORE=["Elderly relatives forget their medicines","Apartment water tanks overflow or run dry","Traffic jams at school drop off","Small shopkeepers can't predict what will sell","Classrooms are too hot (give a range before mentioning TerraCool)","Plastic waste on campus","No quiet place to study"];
+const F=[
+["How TerraCool works","Low energy cooling, no refrigerant. Never electricity free or zero emissions.","ok"],
+["Units","40 donated to government schools","CONFIRM against the 42 unit pilot"],
+["Blue Ocean","Top 500 out of more than 23,000","CONFIRM teams or students (certificate says students from 173 countries)"],
+["STEMathon","Top 20 finalist from 160+ projects, then top 7 at the Mumbai finale","ok"],
+["Grant","3,000 dollars, Nord Anglia Education","ok"],
+["Cooling result","4 to 7 °C in early trials, read by hand","CONFIRM trial details"],
+["Hack4Hyd size","One number for teams and finalists","CONFIRM 30 teams or 40 competitors"],
+["TerraCool origin story","Shrihan's government school visits and AC price survey, your farmhouse quarantine, then the matka idea built together by all three","CONFIRM with Shrihan and Raghav so all three tell the same story"],
+["Negotium","Final round only, not top 5","ok"],
+["Role on TerraCool","Head of Initiative, business and impact side","ok"],
+["Internship C index","0.825 on training data, 0.719 on the test set (log rank p 0.007)","Applications say 0.83: that is the training score"],
+["Internship gene 3","PGK1, a glycolysis enzyme switched on by hypoxia; not a tumour suppressor","Slides 11 and 14 describe the wrong gene (PKG1)"],
+["Internship timing","August 2025, with Ruthvik Kodury","Requisition form says Grade 10"],
+["SAT","1500 (730 Reading and Writing, 770 Math)","ok"]
+];
+const DAYS=[["Day 1","Say tell us about yourself, why Plaksha, why DSEB, how you heard about Plaksha and where TerraCool came from, out loud and timed. Record and listen once."],["Day 2","Math: every red topic on paper, then explain each out loud in under a minute."],["Day 3","Physics red topics, then the DSEB mini cases."],["Day 4","Two innovation challenges with the six steps, two minutes each."],["Day 5","Full mock: 10 minutes personal, 10 technical, 5 innovation, 5 for your questions."],["Day before","Camera at eye level, good light, test the link, quiet room, water, paper and pen for math. Close this page during the interview."]];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("plaksha_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("plaksha_"+k,JSON.stringify(v))}catch(e){}}};
+let doneQ=store.get("q",{}),doneT=store.get("t",{}),doneD=store.get("d",{});
+/* editable scripts: edits live inside the page itself when the page can republish, otherwise in this browser */
+let EDITS={};try{EDITS=JSON.parse(document.getElementById("edits").textContent||"{}")}catch(e){}
+const LOCALED=store.get("edits",{});
+const ORIG=new Map();Q.forEach(x=>ORIG.set("q:"+x[1],x[2]));EC.forEach(x=>ORIG.set("e:"+x[1],x[7]));
+const edited=k=>(k in EDITS)||(k in LOCALED);
+const cur=k=>k in LOCALED?LOCALED[k]:k in EDITS?EDITS[k]:ORIG.get(k);
+Q.forEach(x=>{x[2]=cur("q:"+x[1])});EC.forEach(x=>{x[7]=cur("e:"+x[1])});
+let ART=null;
+try{if(window.claude&&window.claude.use)window.claude.use("artifact").then(a=>{ART=a;saveNote()}).catch(()=>{})}catch(e){}
+function saveNote(msg){const n=document.getElementById("savenote");if(!n)return;n.textContent=msg||(ART?"Edits are saved into this page, so they show on every device that opens it.":"Edits are saved in this browser.")}
+async function persist(key,val,jump){
+  const next=Object.assign({},EDITS,LOCALED);if(val===null)delete next[key];else next[key]=val;
+  if(ART){try{let src="";for(const u of [location.href,"index.html"]){try{const r=await fetch(u,{cache:"no-store"});if(r.ok){const t=await r.text();if(t.includes('<script id="edits" type="application/json">')){src=t;break}}}catch(e){}}
+      if(src){const json=JSON.stringify(next).replace(/</g,"\\u003c");src=src.replace(/(<script id="edits" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+        try{sessionStorage.setItem("plaksha_jump",jump||"")}catch(e){}
+        await ART.publish(src);store.set("edits",{});Object.keys(LOCALED).forEach(k=>delete LOCALED[k]);EDITS=next;return true}}catch(e){}}
+  if(val===null)delete LOCALED[key];else LOCALED[key]=val;store.set("edits",LOCALED);
+  if(val===null){delete EDITS[key]}
+  saveNote(ART?"Couldn't save into the page just now, so this edit is saved in this browser only.":"");return false}
+function editor(box,key,onDone){
+  const text=cur(key);box.innerHTML=`<textarea class="ed" rows="7" aria-label="Edit your answer">${esc(text)}</textarea><div class="edrow"><button type="button" class="go esave">Save</button><button type="button" class="ecancel">Cancel</button>${edited(key)?'<button type="button" class="erest">Restore original</button>':""}</div>`;
+  const ta=box.querySelector("textarea");ta.style.height=Math.max(160,ta.scrollHeight+8)+"px";ta.focus();
+  box.querySelector(".ecancel").onclick=()=>onDone(false);
+  box.querySelector(".esave").onclick=async()=>{const v=ta.value.trim();if(!v)return;const k2=v===ORIG.get(key)?null:v;box.querySelector(".esave").textContent="Saving…";await persist(key,k2,key);onDone(true,v)};
+  const r=box.querySelector(".erest");if(r)r.onclick=async()=>{r.textContent="Restoring…";await persist(key,null,key);onDone(true,ORIG.get(key))};
+}
+const tNum=T.reduce((n,a)=>n+a.items.length,0);
+
+function stats(){
+  const q=Object.keys(doneQ).filter(k=>doneQ[k]).length,t=Object.keys(doneT).filter(k=>doneT[k]).length;
+  document.getElementById("sq").textContent=q+" of "+Q.length;
+  document.getElementById("st").textContent=t+" of "+tNum;
+  document.getElementById("bq").style.width=(100*q/Q.length)+"%";
+  document.getElementById("bt").style.width=(100*t/tNum)+"%";
+  T.forEach((a,i)=>{const n=a.items.filter((_,j)=>doneT[i+"_"+j]).length;const el=document.getElementById("ab"+i);if(el)el.style.width=(100*n/a.items.length)+"%";const lb=document.getElementById("al"+i);if(lb)lb.textContent=n+" of "+a.items.length+" revised"});
+}
+
+const cats=["All",...new Set(Q.map(x=>x[0]))];
+let dCat="All",dIdx=0,pool=[];
+const dchips=document.getElementById("dchips");
+dchips.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c==="All"}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+function drill(){
+  pool=Q.map((x,i)=>i).filter(i=>dCat==="All"||Q[i][0]===dCat);
+  const fresh=pool.filter(i=>!doneQ[i]);const from=fresh.length?fresh:pool;
+  dIdx=from[Math.floor(Math.random()*from.length)];
+  const x=Q[dIdx];
+  document.getElementById("dcat").textContent=x[0]+", question "+(dIdx+1);
+  document.getElementById("dq").textContent=x[1];
+  const da=document.getElementById("da");
+  da.innerHTML=esc(x[2])+(x[3]?`<span class="note">${esc(x[3])}</span>`:"");
+  da.classList.remove("on");
+  document.getElementById("reveal").textContent="Show answer";
+  document.getElementById("done").textContent=doneQ[dIdx]?"Practised ✓":"Mark practised";
+  stopTimer();
+}
+dchips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;dCat=b.dataset.c;dchips.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));drill()});
+function reveal(){const da=document.getElementById("da");const on=da.classList.toggle("on");document.getElementById("reveal").textContent=on?"Hide answer":"Show answer"}
+document.getElementById("reveal").addEventListener("click",reveal);
+document.getElementById("next").addEventListener("click",drill);
+document.getElementById("done").addEventListener("click",()=>{doneQ[dIdx]=!doneQ[dIdx];store.set("q",doneQ);document.getElementById("done").textContent=doneQ[dIdx]?"Practised ✓":"Mark practised";renderQ();stats()});
+let tm=null,left=60;const tb=document.getElementById("timer");
+function stopTimer(){clearInterval(tm);tm=null;left=60;tb.textContent="Start 60s";tb.classList.remove("low")}
+tb.addEventListener("click",()=>{if(tm){stopTimer();return}left=60;tb.textContent="60s left";tm=setInterval(()=>{left--;tb.textContent=left>0?left+"s left":"Time, stop talking";tb.classList.toggle("low",left<=10);if(left<=0){clearInterval(tm);tm=null}},1000)});
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea,select,button,summary"))return;if(e.code==="Space"){e.preventDefault();reveal()}else if(e.key==="ArrowRight"){drill()}});
+
+let qCat="All";const qchips=document.getElementById("qchips"),qlist=document.getElementById("qlist"),qs=document.getElementById("qs"),pm=document.getElementById("pm");
+qchips.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c==="All"}" data-c="${esc(c)}">${esc(c)} <span style="opacity:.6">${c==="All"?Q.length:Q.filter(x=>x[0]===c).length}</span></button>`).join("");
+qchips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;qCat=b.dataset.c;qchips.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderQ()});
+function renderQ(){
+  const s=qs.value.trim();
+  let rows=Q.map((x,i)=>[x,i]).filter(([x])=>qCat==="All"||x[0]===qCat);
+  if(s&&typeof search==="function"){const r=search(s,"q");const sc=new Map(r.map(o=>[o.d.i,o.s]));rows=rows.filter(([,i])=>sc.has(i)).sort((a,b)=>sc.get(b[1])-sc.get(a[1]))}
+  qlist.innerHTML=rows.length?rows.map(([x,i])=>`<article class="q${doneQ[i]?" ok":""}" data-i="${i}"><span class="tag ${x[0]==="Math"||x[0]==="Physics"?"t-core":"t-low"}" style="align-self:flex-start">${esc(x[0])}</span><h3><span class="num">Q${i+1}</span>${esc(x[1])}${edited("q:"+x[1])?'<span class="edtag">Edited</span>':""}</h3><div class="ans" data-key="${esc("q:"+x[1])}"><p>${esc(x[2])}</p></div>${x[3]?`<p class="note">${esc(x[3])}</p>`:""}<div class="row"><span class="btns"><button class="peek">Show answer</button><button class="edit" type="button">Edit</button></span><label><input type="checkbox" ${doneQ[i]?"checked":""}> Practised</label></div></article>`).join(""):`<p class="empty">No questions match. Try another word or category.</p>`;
+}
+qs.addEventListener("input",renderQ);
+pm.addEventListener("change",()=>{qlist.classList.toggle("hideans",pm.checked);store.set("pm",pm.checked)});
+pm.checked=store.get("pm",false);qlist.classList.toggle("hideans",pm.checked);
+qlist.addEventListener("click",e=>{const ed=e.target.closest(".edit");if(ed){const c=ed.closest(".q");c.classList.add("show","editing");const box=c.querySelector(".ans");editor(box,box.dataset.key,(saved,v)=>{c.classList.remove("editing");if(saved){const i=+c.dataset.i;Q[i][2]=v;renderQ();const n=qlist.querySelector(`[data-i="${i}"]`);if(n){n.classList.add("show");flash(n)}}else{box.innerHTML=`<p>${esc(cur(box.dataset.key))}</p>`}});return}
+  const p=e.target.closest(".peek");if(p){const c=p.closest(".q");const on=c.classList.toggle("show");p.textContent=on?"Hide answer":"Show answer"}});
+qlist.addEventListener("change",e=>{const c=e.target.closest(".q");if(!c)return;const i=+c.dataset.i;doneQ[i]=e.target.checked;store.set("q",doneQ);c.classList.toggle("ok",doneQ[i]);if(i===dIdx)document.getElementById("done").textContent=doneQ[i]?"Practised ✓":"Mark practised";stats()});
+
+const P={high:["t-high","Asked before"],core:["t-core","Core"],low:["t-low","Lower"]};
+document.getElementById("tgrid").innerHTML=T.map((a,i)=>`<div class="area"><div class="ahead a${i}"><h3>${esc(a.a)}</h3><p>${esc(a.d)}</p><p id="al${i}"></p><div class="bar"><i id="ab${i}"></i></div></div>${a.items.map((t,j)=>{const k=i+"_"+j;return `<details class="topic${doneT[k]?" ok":""}" data-k="${k}"><summary><b>${esc(t[0])}</b><span><span class="tick">${doneT[k]?"✓ ":""}</span><span class="tag ${P[t[1]][0]}">${P[t[1]][1]}</span></span></summary><div class="tbody"><ul>${t[2].map(l=>`<li>${esc(l)}</li>`).join("")}</ul>${t[3]?`<div class="fx">${esc(t[3])}</div>`:""}<div class="pq"><b>Practice:</b> ${esc(t[4])}<br><button type="button">Show answer</button><p class="pa">${esc(t[5])}</p></div><label><input type="checkbox" ${doneT[k]?"checked":""}> I've revised this</label></div></details>`}).join("")}</div>`).join("");
+const tg=document.getElementById("tgrid");
+tg.addEventListener("click",e=>{const b=e.target.closest(".pq button");if(b){const p=b.closest(".pq");const on=p.classList.toggle("open");b.textContent=on?"Hide answer":"Show answer"}});
+tg.addEventListener("change",e=>{const d=e.target.closest(".topic");if(!d)return;const k=d.dataset.k;doneT[k]=e.target.checked;store.set("t",doneT);d.classList.toggle("ok",doneT[k]);d.querySelector(".tick").textContent=doneT[k]?"✓ ":"";stats()});
+
+
+const ecchips=document.getElementById("ecchips"),ecgrid=document.getElementById("ecgrid");
+const ecCats=["All","Leadership","Co curricular","Extra curricular"];let ecCat="All";
+ecchips.innerHTML=ecCats.map(c=>`<button class="chip" aria-pressed="${c==="All"}" data-c="${esc(c)}">${esc(c)} <span style="opacity:.6">${c==="All"?EC.length:EC.filter(x=>x[0]===c).length}</span></button>`).join("");
+function renderEC(){ecgrid.innerHTML=EC.map((x,i)=>[x,i]).filter(([x])=>ecCat==="All"||x[0]===ecCat).map(([x,i])=>`<article class="ec" id="ec${i}"><span class="tag ${x[0]==="Leadership"?"t-high":x[0]==="Co curricular"?"t-core":"t-low"}" style="align-self:flex-start">${esc(x[0])}</span><h3>${esc(x[1])}</h3><div><div class="role">${esc(x[2])}</div><div class="when">${esc(x[3])}</div></div><dl><div><dt>What it is</dt><dd>${esc(x[4])}</dd></div><div><dt>What you did</dt><dd>${esc(x[5])}</dd></div><div><dt>Results</dt><dd>${esc(x[6])}</dd></div></dl><div class="say" data-key="${esc("e:"+x[1])}"><p>${esc(x[7])}</p><button type="button" class="sayedit">${edited("e:"+x[1])?"Edited, change again":"Edit this line"}</button></div>${x[8]?`<p class="flag">${esc(x[8])}</p>`:""}</article>`).join("")}
+ecgrid.addEventListener("click",e=>{const b=e.target.closest(".sayedit");if(!b)return;const box=b.closest(".say");editor(box,box.dataset.key,(saved,v)=>{if(saved){const i=EC.findIndex(x=>"e:"+x[1]===box.dataset.key);if(i>=0)EC[i][7]=v}renderEC()})});
+ecchips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ecCat=b.dataset.c;ecchips.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderEC()});
+renderEC();
+
+/* smart search: phrases, stemming, synonyms, prefixes and typo tolerance */
+const STOP=new Set("a an the is are was were be been being of to in on for and or with what whats why how do does did done you your yours me my i im we our us tell about can could would should will this that these those it its at by from as into than then there their they them which who whom when where any some give talk describe explain please much many more most very just also have has had get got if so not no".split(" "));
+const PHR=[["machine learning","ml"],["air conditioner","ac"],["air conditioning","ac"],["concordance index","cindex"],["c index","cindex"],["p value","pvalue"],["data science","datascience"],["log rank","logrank"],["random forest","randomforest"],["random survival forest","randomforest"],["kaplan meier","kaplanmeier"],["hack 4 hyd","hack4hyd"],["terra cool","terracool"],["sub zero","subzerosleeves"],["subzero sleeves","subzerosleeves"],["extra curricular","extracurricular"],["co curricular","cocurricular"],["united nations","mun"],["innovation challenge","innovation"],["bayes theorem","bayes"],["standard deviation","stdev"],["weak point","weakness"]];
+const SYN=[
+["plaksha","university","college","campus","mohali","institution"],
+["why","reason","motivation","motivate","attract","choose","chose","interest","drawn"],
+["yourself","introduce","introduction","background","self","who"],
+["weakness","flaw","shortcoming","improve","improvement"],
+["failure","fail","failed","mistake","setback","wrong","broke","problem"],
+["lead","leader","leadership","team","teamwork","president","manage","captain","head","led"],
+["disagreement","conflict","disagree","argument","fight","clash"],
+["terracool","cooler","cooling","terracotta","clay","matka","ac","heat","evaporative","evaporation","cone"],
+["internship","pharmint","research","cancer","survival","gene","genomic","tcga","brca","patient"],
+["ml","ai","model","predictive","prediction","predict","forecast","algorithm","randomforest","cox"],
+["cindex","concordance","accuracy","score","metric","performance","result","evaluate"],
+["statistic","stats","probability","bayes","distribution","pvalue","hypothesis","stdev","variance","mean","median","regression","correlation"],
+["calculus","derivative","differentiation","differentiate","integral","integration","limit","continuity","differential"],
+["physics","force","energy","thermal","heat","fluid","pressure","torque","field","bernoulli","pascal","newton"],
+["money","pay","price","pricing","cost","revenue","funding","fund","csr","sponsor","economics","market","buyer"],
+["dseb","major","course","degree","program","datascience","economics","business","curriculum","btech","bba"],
+["future","career","goal","after","plan","aspiration","ambition","job","later"],
+["hobby","extracurricular","outside","free","sport","basketball","drum","music","photography","art","fun","interest"],
+["hack4hyd","hackathon","event","venue","organize","organise"],
+["math","maths","mathematics","algebra","function","equation"],
+["code","coding","program","programming","python","software","computer"],
+["hear","heard","know","found","discover","friend"],
+["proud","achievement","accomplish","best","award","win","won","prize"],
+["community","volunteer","service","humraahi","edugrow","teach","teaching","school","government"],
+["origin","idea","start","started","began","inspire","inspiration","came"],
+["foreign","abroad","us","usa","america","admit","admitted","other"]];
+function stem(w){if(w.length<=3)return w;if(w.endsWith("ies")&&w.length>4)return w.slice(0,-3)+"y";for(const s of ["ations","ation","ings","ing","ments","ment","ness","ed","es","ly","s"]){if(w.length-s.length>=3&&w.endsWith(s))return w.slice(0,-s.length)}return w}
+function norm(t){t=" "+String(t).toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9]+/g," ")+" ";for(const [a,b] of PHR)t=t.split(" "+a+" ").join(" "+b+" ");return t}
+function toks(t){return norm(t).split(" ").filter(w=>w&&!STOP.has(w)).map(stem)}
+const synOf=new Map();SYN.forEach(g=>{const st=g.map(stem);st.forEach(w=>{if(!synOf.has(w))synOf.set(w,new Set());st.forEach(x=>x!==w&&synOf.get(w).add(x))})});
+const DOCS=[];
+Q.forEach((x,i)=>DOCS.push({k:"q",i,kind:"Question",title:x[1],sub:x[0],body:x[2]+" "+x[3]}));
+T.forEach((a,i)=>a.items.forEach((t,j)=>DOCS.push({k:"t",i:i+"_"+j,kind:"Topic",title:t[0],sub:a.a,body:t[2].join(" ")+" "+t[4]+" "+t[5]})));
+EC.forEach((x,i)=>DOCS.push({k:"e",i,kind:"Activity",title:x[1],sub:x[0]+", "+x[2],body:x.slice(3).join(" ")}));
+const DF=new Map();
+DOCS.forEach(d=>{d.tt=new Map();d.tb=new Map();toks(d.title+" "+d.sub).forEach(w=>d.tt.set(w,(d.tt.get(w)||0)+1));toks(d.body).forEach(w=>d.tb.set(w,(d.tb.get(w)||0)+1));new Set([...d.tt.keys(),...d.tb.keys()]).forEach(w=>DF.set(w,(DF.get(w)||0)+1))});
+const VOCAB=[...new Set([...DF.keys(),...synOf.keys()])];
+const idf=w=>Math.log(1+DOCS.length/(DF.get(w)||1));
+function lev(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let p=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){const c=[i];let m=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));m=Math.min(m,c[j])}if(m>max)return max+1;p=c}return p[b.length]}
+function expand(q){const out=new Map();const add=(w,f)=>{if(DF.has(w)&&(out.get(w)||0)<f)out.set(w,f)};
+  const take=(w,f)=>{add(w,f);(synOf.get(w)||[]).forEach(s=>add(s,f*.4))};
+  take(q,1);
+  if(q.length>=3)VOCAB.forEach(v=>{if(v!==q&&v.startsWith(q))take(v,.85)});
+  if(q.length>=4){const mx=q.length>=7?2:1;VOCAB.forEach(v=>{if(v!==q&&v[0]===q[0]&&lev(q,v,mx)<=mx)take(v,.7)})}
+  return out}
+function search(query,only){const qt=[...new Set(toks(query))];if(!qt.length)return [];const ex=qt.map(expand);
+  const res=[];DOCS.forEach(d=>{if(only&&d.k!==only)return;let s=0,hit=0,ms=new Set();
+    ex.forEach(m=>{let best=0;m.forEach((f,w)=>{const v=f*idf(w)*(3*Math.min(d.tt.get(w)||0,2)+Math.min(d.tb.get(w)||0,3));if(v>0){ms.add(w)}if(v>best)best=v});if(best>0){hit++;s+=best}});
+    if(s>0){s*=(.5+hit/qt.length);res.push({d,s,ms})}});
+  return res.sort((a,b)=>b.s-a.s)}
+function hl(text,ms){return String(text).split(/(\s+)/).map(p=>{const w=stem(norm(p).trim().split(" ").filter(Boolean)[0]||"");return w&&ms.has(w)?`<mark>${esc(p)}</mark>`:esc(p)}).join("")}
+function snip(t,n){t=String(t);return t.length>n?t.slice(0,n).replace(/\s+\S*$/,"")+"…":t}
+function flash(el){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");el.scrollIntoView({behavior:"smooth",block:"center"})}
+function go(d){gres.classList.remove("on");
+  if(d.k==="q"){qs.value="";qCat="All";qchips.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="All"));renderQ();const el=qlist.querySelector(`[data-i="${d.i}"]`);if(el){el.classList.add("show");const p=el.querySelector(".peek");if(p)p.textContent="Hide answer";flash(el)}}
+  else if(d.k==="t"){const el=document.querySelector(`.topic[data-k="${d.i}"]`);if(el){el.open=true;flash(el)}}
+  else{if(ecCat!=="All"){ecCat="All";ecchips.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="All"));renderEC()}const el=document.getElementById("ec"+d.i);if(el)flash(el)}}
+const gs=document.getElementById("gs"),gres=document.getElementById("gres");let hits=[],sel=0;
+function showRes(){const q=gs.value.trim();if(!q){gres.classList.remove("on");return}hits=search(q).slice(0,8);sel=0;
+  gres.innerHTML=hits.length?hits.map((r,i)=>`<button type="button" data-n="${i}" class="${i===0?"sel":""}"><b><span class="kind">${r.d.kind}</span>${hl(r.d.title,r.ms)}</b><small>${esc(r.d.sub)}: ${esc(snip(r.d.body,110))}</small></button>`).join(""):`<div class="none">Nothing close yet. Try a different word, like model, team, physics or plaksha.</div>`;
+  gres.classList.add("on")}
+gs.addEventListener("input",showRes);gs.addEventListener("focus",showRes);
+gs.addEventListener("keydown",e=>{const b=gres.querySelectorAll("button");if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!b.length)return;sel=(sel+(e.key==="ArrowDown"?1:b.length-1))%b.length;b.forEach((x,i)=>x.classList.toggle("sel",i===sel));b[sel].scrollIntoView({block:"nearest"})}else if(e.key==="Enter"){if(hits[sel]){go(hits[sel].d);gs.blur()}}else if(e.key==="Escape"){gres.classList.remove("on");gs.blur()}});
+gres.addEventListener("mousedown",e=>{const b=e.target.closest("button");if(b){e.preventDefault();go(hits[+b.dataset.n].d)}});
+document.addEventListener("click",e=>{if(!e.target.closest(".find"))gres.classList.remove("on")});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.target.closest("input,textarea")){e.preventDefault();gs.focus()}});
+
+document.getElementById("inno").innerHTML=INNO.map((x,i)=>`<details ${i===0?"open":""}><summary>Worked example: ${esc(x[0])}</summary><ul>${x[1].map(l=>`<li>${esc(l)}</li>`).join("")}</ul></details>`).join("")+`<div class="more"><b>Practise these in two minutes each</b><ul>${MORE.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div>`;
+
+document.getElementById("ftable").innerHTML=F.map(r=>`<tr><td data-l="Fact"><b>${esc(r[0])}</b></td><td data-l="Say this">${esc(r[1])}</td><td data-l="Status">${r[2]==="ok"?`<span class="st-ok">Settled</span>`:`<span class="st-c">${esc(r[2])}</span>`}</td></tr>`).join("");
+
+const days=document.getElementById("days");
+days.innerHTML=DAYS.map((d,i)=>`<div class="day${doneD[i]?" ok":""}"><label><input type="checkbox" data-i="${i}" ${doneD[i]?"checked":""}><span><b>${esc(d[0])}</b>${esc(d[1])}</span></label></div>`).join("");
+days.addEventListener("change",e=>{const i=e.target.dataset.i;doneD[i]=e.target.checked;store.set("d",doneD);e.target.closest(".day").classList.toggle("ok",doneD[i])});
+
+document.getElementById("qn").textContent=Q.length;
+document.getElementById("copyall").addEventListener("click",async e=>{const t=Q.map((x,i)=>`Q${i+1}. ${x[1]}\n${x[2]}`).join("\n\n");try{await navigator.clipboard.writeText(t);e.target.textContent="Copied"}catch(err){e.target.textContent="Copy blocked here"}setTimeout(()=>e.target.textContent="Copy all answers",2000)});
+saveNote();
+renderQ();drill();stats();
+try{const j=sessionStorage.getItem("plaksha_jump");if(j){sessionStorage.removeItem("plaksha_jump");setTimeout(()=>{const box=document.querySelector(`[data-key="${CSS.escape(j)}"]`);const el=box&&(box.closest(".q")||box.closest(".ec"));if(el){el.classList.add("show");flash(el)}},300)}}catch(e){}
+}
+</script>
+</body>
+</html>
