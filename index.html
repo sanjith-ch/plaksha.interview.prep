@@ -44,11 +44,13 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .sbbtn{flex:none;width:40px;min-height:40px;height:40px;padding:0;display:grid;place-items:center;background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#fff}
 .sbbtn:hover{background:rgba(255,255,255,.12)}
 .sbbtn svg,#sbopen svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#sbopen{position:fixed;right:16px;top:16px;z-index:40;display:none;width:40px;min-height:40px;height:40px;padding:0;place-items:center;background:light-dark(#003b3f,#0f3235);color:#fff;border:1.5px solid rgba(255,255,255,.45);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#sbopen{position:fixed;left:16px;top:16px;z-index:40;display:none;width:40px;min-height:40px;height:40px;padding:0;place-items:center;background:light-dark(#003b3f,#0f3235);color:#fff;border:1.5px solid rgba(255,255,255,.45);box-shadow:0 4px 14px rgba(0,0,0,.25)}
 #sbopen:hover{background:#00555a}
 .app.nosb{grid-template-columns:minmax(0,1fr)}
 .app.nosb .sb{display:none}
 .app.nosb #sbopen{display:grid}
+.app.nosb .page{padding-left:max(5vw,72px)}
+@media(max-width:900px){.app.nosb .page{padding-left:max(5vw,16px);padding-top:72px}}
 .sbhead span{display:block;font-size:13px;color:var(--soft);margin-top:4px}
 .find{position:relative}
 .find input{width:100%;min-height:44px;border:1.5px solid rgba(255,255,255,.35);border-radius:99px;padding:8px 14px 8px 40px;background:rgba(255,255,255,.1);color:#fff}
