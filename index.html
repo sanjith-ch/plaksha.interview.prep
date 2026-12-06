@@ -39,7 +39,17 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 <style>
 .app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
 .sb{position:sticky;top:0;height:100vh;overflow:auto;background:light-dark(#003b3f,#061a1c);color:#fff;display:flex;flex-direction:column;gap:16px;padding:22px 16px;z-index:10}
+.sbhead{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
 .sbhead b{display:block;font-size:19px;line-height:1.2}
+.sbbtn{flex:none;width:40px;min-height:40px;height:40px;padding:0;display:grid;place-items:center;background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#fff}
+.sbbtn:hover{background:rgba(255,255,255,.12)}
+.sbbtn svg,#sbopen svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#sbopen{position:fixed;left:16px;bottom:16px;z-index:40;display:none;align-items:center;gap:8px;background:light-dark(#003b3f,#0f3235);color:#fff;border-color:transparent;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#sbopen:hover{background:#00555a}
+.app.nosb{grid-template-columns:minmax(0,1fr)}
+.app.nosb .sb{display:none}
+.app.nosb #sbopen{display:inline-flex}
+.app.nosb footer{padding-bottom:84px}
 .sbhead span{display:block;font-size:13px;color:var(--soft);margin-top:4px}
 .find{position:relative}
 .find input{width:100%;min-height:44px;border:1.5px solid rgba(255,255,255,.35);border-radius:99px;padding:8px 14px 8px 40px;background:rgba(255,255,255,.1);color:#fff}
@@ -77,7 +87,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 </style>
 <div class="app">
 <aside class="sb" aria-label="Pages">
-  <div class="sbhead"><b>Plaksha interview prep</b><span>Sanjith Chellamuthu, BTech DSEB</span></div>
+  <div class="sbhead"><div><b>Plaksha interview prep</b><span>Sanjith Chellamuthu, BTech DSEB</span></div><button type="button" class="sbbtn" id="sbclose" aria-label="Hide sidebar" title="Hide sidebar"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M16 10l-2 2 2 2"/></svg></button></div>
   <div class="find" role="search">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>
     <input type="search" id="gs" placeholder="Search anything" aria-label="Search all questions, topics and activities" autocomplete="off">
@@ -99,6 +109,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
     <small>Press slash to search from anywhere.</small>
   </div>
 </aside>
+<button type="button" id="sbopen" aria-label="Show sidebar"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M14 10l2 2-2 2"/></svg><span>Show sidebar</span></button>
 <main class="main" id="main">
 
 <style>
@@ -755,7 +766,7 @@ gs.addEventListener("input",showRes);gs.addEventListener("focus",showRes);
 gs.addEventListener("keydown",e=>{const b=gres.querySelectorAll("button");if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!b.length)return;sel=(sel+(e.key==="ArrowDown"?1:b.length-1))%b.length;b.forEach((x,i)=>x.classList.toggle("sel",i===sel));b[sel].scrollIntoView({block:"nearest"})}else if(e.key==="Enter"){if(hits[sel]){go(hits[sel].d);gs.blur()}}else if(e.key==="Escape"){gres.classList.remove("on");gs.blur()}});
 gres.addEventListener("mousedown",e=>{const b=e.target.closest("button");if(b){e.preventDefault();go(hits[+b.dataset.n].d)}});
 document.addEventListener("click",e=>{if(!e.target.closest(".find"))gres.classList.remove("on")});
-document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.target.closest("input,textarea")){e.preventDefault();gs.focus()}});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.target.closest("input,textarea")){e.preventDefault();if(document.querySelector(".app").classList.contains("nosb"))setSidebar(false);gs.focus()}});
 
 document.getElementById("inno").innerHTML=INNO.map((x,i)=>`<details ${i===0?"open":""}><summary>Worked example: ${esc(x[0])}</summary><ul>${x[1].map(l=>`<li>${esc(l)}</li>`).join("")}</ul></details>`).join("")+`<div class="more"><b>Practise these in two minutes each</b><ul>${MORE.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div>`;
 
@@ -795,6 +806,13 @@ const themeObs=new MutationObserver(()=>{const p=store.get("theme",null);if(p&&R
 themeObs.observe(RT,{attributes:true,attributeFilter:["data-theme"]});
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",themeLabel)}catch(e){}
 themeLabel();
+
+/* hide and show the sidebar, remembered in this browser */
+const APP=document.querySelector(".app");
+function setSidebar(hidden){APP.classList.toggle("nosb",hidden);store.set("nosb",hidden);(hidden?document.getElementById("sbopen"):document.getElementById("sbclose")).focus({preventScroll:true})}
+if(store.get("nosb",false))APP.classList.add("nosb");
+document.getElementById("sbclose").addEventListener("click",()=>setSidebar(true));
+document.getElementById("sbopen").addEventListener("click",()=>setSidebar(false));
 saveNote();
 renderQ();drill();stats();
 try{const j=sessionStorage.getItem("plaksha_jump");if(j){sessionStorage.removeItem("plaksha_jump");setTimeout(()=>{const box=document.querySelector(`[data-key="${CSS.escape(j)}"]`);const el=box&&(box.closest(".q")||box.closest(".ec"));if(el){el.classList.add("show");flash(el)}},300)}}catch(e){}
