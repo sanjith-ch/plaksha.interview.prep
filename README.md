@@ -2,7 +2,7 @@
 
 A single page study site for Sanjith Chellamuthu's Plaksha University interview (BTech in Data Science, Economics and Business, 2027 intake).
 
-Open `index.html` in a browser. Everything is in that one file; it needs no build step or server.
+Open `index.html` in a browser. Everything is in that one file; it needs no build step or server. A sidebar switches between pages (practice card, question bank, extracurriculars, technical revision and more), and a button at the bottom of the sidebar switches between light and dark mode.
 
 ## What's inside
 

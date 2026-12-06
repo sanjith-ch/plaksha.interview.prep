@@ -17,7 +17,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1819);--ink:light-dark(#333333,#e6efef);--muted:light-dark(#666666,#a6b8b9);--clay:light-dark(#00555a,#3fb2ad);--band:light-dark(#00555a,#06393c);--sand:light-dark(#e6f5f8,#122729);--line:light-dark(#d5e7ea,#24393b);--water:light-dark(#005078,#7cc0e6);--waterbg:light-dark(#eaf3f8,#13283a);--card:light-dark(#ffffff,#132022);--amber:#ffc35a;--soft:#cfe9ea}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Open Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:700;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0}
 h2{font-size:clamp(28px,3.4vw,40px);color:var(--clay)}
@@ -36,6 +36,70 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 </style>
 </head>
 <body>
+<style>
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+.sb{position:sticky;top:0;height:100vh;overflow:auto;background:light-dark(#003b3f,#061a1c);color:#fff;display:flex;flex-direction:column;gap:16px;padding:22px 16px;z-index:10}
+.sbhead b{display:block;font-size:19px;line-height:1.2}
+.sbhead span{display:block;font-size:13px;color:var(--soft);margin-top:4px}
+.find{position:relative}
+.find input{width:100%;min-height:44px;border:1.5px solid rgba(255,255,255,.35);border-radius:99px;padding:8px 14px 8px 40px;background:rgba(255,255,255,.1);color:#fff}
+.find input::placeholder{color:#b9dcdd}
+.find input:focus{background:#fff;color:#333;border-color:var(--amber)}
+.find svg{position:absolute;left:14px;top:13px;width:18px;height:18px;stroke:#b9dcdd}
+.res{position:absolute;left:0;top:calc(100% + 6px);width:min(560px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.25);padding:6px;display:none;z-index:30}
+.res.on{display:block}
+.res button{display:block;width:100%;text-align:left;border:0;border-radius:10px;background:none;padding:10px 12px;min-height:auto;font-weight:400;color:var(--ink)}
+.res button:hover,.res button.sel{background:var(--sand)}
+.res b{display:block;font-size:15px;line-height:1.3}
+.res small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.res .kind{font-size:12px;font-weight:700;color:var(--clay);margin-right:6px}
+.res mark{background:var(--waterbg);color:inherit;border-radius:3px;padding:0 2px}
+.res .none{padding:12px;color:var(--muted);font-size:14px}
+.pages{display:flex;flex-direction:column;gap:2px}
+.pages a{color:#e3f3f3;text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:99px;white-space:nowrap}
+.pages a:hover{background:rgba(255,255,255,.1)}
+.pages a.on{background:var(--amber);color:#333}
+.sbfoot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+#theme{width:100%;display:flex;gap:8px;align-items:center;justify-content:center;background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#fff}
+#theme:hover{background:rgba(255,255,255,.1)}
+#theme svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.sbfoot small{color:#b9dcdd;font-size:13px;line-height:1.4}
+.page{display:none}
+.page.cur{display:block}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px max(5vw,16px) 28px}
+.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;border:1.5px solid var(--clay);color:var(--clay);text-decoration:none;font-weight:600}
+.pager a:hover{background:var(--sand)}
+.pager a[hidden]{display:none}
+.pager .nx{margin-left:auto;background:var(--clay);color:#fff}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{box-shadow:0 0 0 4px var(--amber)}100%{box-shadow:0 0 0 0 transparent}}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.sb{position:static;height:auto;padding:14px 16px;gap:12px}.pages{flex-direction:row;overflow-x:auto;padding-bottom:2px}.pages a{flex:none}.sbfoot{margin-top:0;flex-direction:row;align-items:center}.sbfoot small{display:none}#theme{width:auto}}
+</style>
+<div class="app">
+<aside class="sb" aria-label="Pages">
+  <div class="sbhead"><b>Plaksha interview prep</b><span>Sanjith Chellamuthu, BTech DSEB</span></div>
+  <div class="find" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>
+    <input type="search" id="gs" placeholder="Search anything" aria-label="Search all questions, topics and activities" autocomplete="off">
+    <div class="res" id="gres" role="listbox"></div>
+  </div>
+  <nav class="pages" id="pages">
+    <a href="#practice" data-p="practice">Practice card</a>
+    <a href="#glance" data-p="glance">At a glance</a>
+    <a href="#questions" data-p="questions">Question bank</a>
+    <a href="#ec" data-p="ec">Extracurriculars</a>
+    <a href="#technical" data-p="technical">Technical revision</a>
+    <a href="#innovation" data-p="innovation">Innovation challenge</a>
+    <a href="#facts" data-p="facts">Facts to keep straight</a>
+    <a href="#plan" data-p="plan">Practice plan</a>
+    <a href="#sources" data-p="sources">Sources</a>
+  </nav>
+  <div class="sbfoot">
+    <button type="button" id="theme" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" id="themeicon"></svg><span id="themelabel">Dark mode</span></button>
+    <small>Press slash to search from anywhere.</small>
+  </div>
+</aside>
+<main class="main" id="main">
 
 <style>
 .top{background:var(--band);color:#fff}
@@ -57,18 +121,18 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 #timer.low{background:var(--amber);color:#333;border-color:var(--amber)}
 .side{display:flex;flex-direction:column;gap:14px}
 .stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:18px 20px}
-.stat b{display:block;font-size:clamp(30px,3.6vw,44px);font-weight:700;line-height:1}
+.stat b{display:block;font-size:clamp(28px,3vw,38px);font-weight:700;line-height:1}
 .stat span{color:var(--soft);font-size:15px}
 .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.22);margin-top:10px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--amber);width:0;transition:width .4s}
 .keys{font-size:14px;color:var(--soft);margin:0}
 @media(max-width:860px){.top .wrap{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;flex-wrap:wrap}.stat{flex:1 1 180px}}
 </style>
-<header class="band top">
+<header class="band top page" id="practice">
   <div class="wrap">
     <div>
-      <h1>Plaksha interview prep</h1>
-      <p class="who">Sanjith Chellamuthu, BTech Data Science, Economics and Business, Round 1. Practise one card at a time, out loud, in under a minute.</p>
+      <h1>Practice card</h1>
+      <p class="who">One question at a time. Say your answer out loud in under a minute, then check it. Pick a category or go through them all.</p>
       <div class="drill" aria-live="polite">
         <div class="meta">
           <div class="chips" id="dchips"></div>
@@ -93,36 +157,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
   </div>
 </header>
 
-<style>
-.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.navin{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
-.nav .scroll{display:flex;gap:6px;overflow-x:auto;flex:1 1 auto}
-.find{position:relative;flex:0 1 360px}
-.find input{width:100%;min-height:44px;border:2px solid var(--clay);border-radius:10px;padding:8px 14px 8px 40px;background:var(--card);color:var(--ink)}
-.find svg{position:absolute;left:12px;top:13px;width:18px;height:18px;stroke:var(--clay)}
-.res{position:absolute;right:0;top:calc(100% + 6px);width:min(560px,90vw);max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:6px;display:none;z-index:20}
-.res.on{display:block}
-.res button{display:block;width:100%;text-align:left;border:0;border-radius:10px;background:none;padding:10px 12px;min-height:auto;font-weight:400}
-.res button:hover,.res button.sel{background:var(--sand)}
-.res b{display:block;font-size:15px;line-height:1.3}
-.res small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
-.res .kind{font-size:12px;font-weight:700;color:var(--clay);margin-right:6px}
-.res mark{background:var(--waterbg);color:inherit;border-radius:3px;padding:0 2px}
-.res .none{padding:12px;color:var(--muted);font-size:14px}
-.flash{animation:fl 1.6s ease}
-@keyframes fl{0%,40%{box-shadow:0 0 0 4px var(--water)}100%{box-shadow:0 0 0 0 transparent}}
-@media(max-width:900px){.navin{flex-wrap:wrap}.find{flex:1 1 100%;order:-1}.res{left:0;right:auto;width:100%}}
-.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px;white-space:nowrap}
-.nav a:hover{background:var(--sand)}
-@media(max-width:900px){.nav{position:static}}
-</style>
-<nav class="nav" aria-label="Sections"><div class="navin"><div class="find" role="search">
-  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>
-  <input type="search" id="gs" placeholder="Search anything, for example why plaksha, failure, c index" aria-label="Search all questions, topics and activities" autocomplete="off">
-  <div class="res" id="gres" role="listbox"></div>
-</div><div class="scroll">
-  <a href="#glance">At a glance</a><a href="#questions">Question bank</a><a href="#ec">Extracurriculars</a><a href="#technical">Technical revision</a><a href="#innovation">Innovation challenge</a><a href="#facts">Facts to keep straight</a><a href="#plan">Practice plan</a><a href="#sources">Sources</a>
-</div></div></nav>
+
 
 <style>
 .glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
@@ -137,7 +172,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .rules p{margin:6px 0 0}
 @media(max-width:720px){.glance,.rules{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="glance"><div class="wrap">
+<section class="band page" id="glance"><div class="wrap">
   <h2>A friendly 25 to 50 minute conversation in three parts</h2>
   <p class="lead">Only shortlisted applicants are invited. It is a one on one video call, usually a faculty member with someone from admissions. Every student account says the professor guides you if you think out loud.</p>
   <div class="glance">
@@ -196,7 +231,7 @@ textarea.ed{width:100%;font:inherit;font-size:16px;line-height:1.5;border:2px so
 .say .sayedit{min-height:32px;padding:2px 10px;font-size:13px;margin-top:8px;background:transparent}
 @media(max-width:820px){.qlist{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="questions"><div class="wrap">
+<section class="band page" id="questions"><div class="wrap">
   <h2><span id="qn">78</span> likely questions, with answers in your own voice</h2>
   <p class="lead">Every answer uses only facts from your files and your family's notes, written the way a person talks. Press Edit on any card to put it in your own words. Lines marked CONFIRM need a quick check before you say them. Turn on practice mode to hide answers and test yourself.</p>
   <div class="intent">
@@ -258,16 +293,16 @@ textarea.ed{width:100%;font:inherit;font-size:16px;line-height:1.5;border:2px so
 @media(max-width:1000px){.ecgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.ecgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="ec"><div class="wrap">
+<section class="band page" id="ec"><div class="wrap">
   <h2>Your extracurriculars, explained the way you'd say them</h2>
-  <p class="lead">Grouped the way Plaksha's form groups them: leadership, co curricular and extra curricular. Each card says what the activity is, what you did and what came of it, with a line you can say out loud. Clay notes mark facts that differ between your documents.</p>
+  <p class="lead">Grouped the way Plaksha's form groups them: leadership, co curricular and extra curricular. Each card says what the activity is, what you did and what came of it, with a line you can say out loud. Amber notes mark facts that differ between your documents.</p>
   <div class="chips" id="ecchips" style="margin-top:20px"></div>
   <div class="ecgrid" id="ecgrid"></div>
 </div></section>
 
-<section class="band" id="technical"><div class="wrap">
+<section class="band page" id="technical"><div class="wrap">
   <h2>Technical revision: every topic, in order of what gets asked</h2>
-  <p class="lead">Built from the IB Math AA HL and Physics HL syllabus, the topics students report being asked at Plaksha, and the basics a DSEB panel may probe. Start with the red tags. Open a topic for what to know, the key formulas and a practice question.</p>
+  <p class="lead">Built from the IB Math AA HL and Physics HL syllabus, the topics students report being asked at Plaksha, and the basics a DSEB panel may probe. Start with the amber tags. Open a topic for what to know, the key formulas and a practice question.</p>
   <div class="legend"><span><span class="tag t-high">Asked before</span> reported in past Plaksha interviews or tied to your file</span><span><span class="tag t-core">Core</span> standard syllabus, likely follow up</span><span><span class="tag t-low">Lower</span> know the idea only</span></div>
   <div class="tgrid" id="tgrid"></div>
 </div></section>
@@ -286,7 +321,7 @@ textarea.ed{width:100%;font:inherit;font-size:16px;line-height:1.5;border:2px so
 .more ul{columns:2;gap:24px;padding-left:18px;margin:8px 0 0}
 @media(max-width:820px){.inno{grid-template-columns:minmax(0,1fr)}.more ul{columns:1}}
 </style>
-<section class="band" id="innovation"><div class="wrap">
+<section class="band page" id="innovation"><div class="wrap">
   <h2>Innovation challenge: a six step method for any problem</h2>
   <p class="lead">Say the steps out loud so the panel hears how you think. For a DSEB applicant, the edge is steps 4 and 5: who pays, and what number proves it worked.</p>
   <div class="inno">
@@ -311,7 +346,7 @@ tr:last-child td{border-bottom:0}
 .st-ok{color:#007878;font-weight:700;white-space:nowrap}.st-c{color:light-dark(#8a5a00,#ffc35a);font-weight:700}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;color:var(--muted);font-weight:600}}
 </style>
-<section class="band" id="facts"><div class="wrap">
+<section class="band page" id="facts"><div class="wrap">
   <h2>Say every fact the same way every time</h2>
   <p class="lead">The panel has read your essay and evidence files. These are the numbers that differ between your documents, and the version to use.</p>
   <div class="tbl"><table class="stack"><thead><tr><th>Fact</th><th>Say this</th><th>Status</th></tr></thead><tbody id="ftable"></tbody></table></div>
@@ -330,7 +365,7 @@ tr:last-child td{border-bottom:0}
 @media(max-width:820px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.days{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="plan"><div class="wrap">
+<section class="band page" id="plan"><div class="wrap">
   <h2>Five days to interview ready</h2>
   <p class="lead">Tick each day off as you go. On day 5, ask a parent or friend to play the panel and interrupt with follow ups.</p>
   <div class="days" id="days"></div>
@@ -343,7 +378,7 @@ tr:last-child td{border-bottom:0}
 footer{padding:20px max(5vw,16px) 36px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 @media(max-width:700px){#sources ul{columns:1}}
 </style>
-<section class="band" id="sources"><div class="wrap">
+<section class="band page" id="sources"><div class="wrap">
   <h2>Sources</h2>
   <p class="lead">Interview format and dates from Plaksha's own pages, checked 5 December 2026. Student accounts are individual experiences and may differ from your interview.</p>
   <ul>
@@ -356,8 +391,11 @@ footer{padding:20px max(5vw,16px) 36px;color:var(--muted);font-size:14px;border-
     <li>Your project files: Essay 1 final, requisition form, Common App essay, evidence checklist, TerraCool Hubs Main Doc</li>
   </ul>
 </div></section>
+<nav class="pager" aria-label="Previous and next page"><a id="pgprev" href="#"></a><a id="pgnext" class="nx" href="#"></a></nav>
 <footer>Prepared for Sanjith Chellamuthu's Plaksha University interview, December 2026. A personal study page, not an official Plaksha University page.</footer>
 
+</main>
+</div>
 <script id="edits" type="application/json">{}</script>
 <script>
 {
@@ -615,7 +653,7 @@ document.getElementById("done").addEventListener("click",()=>{doneQ[dIdx]=!doneQ
 let tm=null,left=60;const tb=document.getElementById("timer");
 function stopTimer(){clearInterval(tm);tm=null;left=60;tb.textContent="Start 60s";tb.classList.remove("low")}
 tb.addEventListener("click",()=>{if(tm){stopTimer();return}left=60;tb.textContent="60s left";tm=setInterval(()=>{left--;tb.textContent=left>0?left+"s left":"Time, stop talking";tb.classList.toggle("low",left<=10);if(left<=0){clearInterval(tm);tm=null}},1000)});
-document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea,select,button,summary"))return;if(e.code==="Space"){e.preventDefault();reveal()}else if(e.key==="ArrowRight"){drill()}});
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea,select,button,summary"))return;if(!document.getElementById("practice").classList.contains("cur"))return;if(e.code==="Space"){e.preventDefault();reveal()}else if(e.key==="ArrowRight"){drill()}});
 
 let qCat="All";const qchips=document.getElementById("qchips"),qlist=document.getElementById("qlist"),qs=document.getElementById("qs"),pm=document.getElementById("pm");
 qchips.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c==="All"}" data-c="${esc(c)}">${esc(c)} <span style="opacity:.6">${c==="All"?Q.length:Q.filter(x=>x[0]===c).length}</span></button>`).join("");
@@ -704,7 +742,7 @@ function search(query,only){const qt=[...new Set(toks(query))];if(!qt.length)ret
   return res.sort((a,b)=>b.s-a.s)}
 function hl(text,ms){return String(text).split(/(\s+)/).map(p=>{const w=stem(norm(p).trim().split(" ").filter(Boolean)[0]||"");return w&&ms.has(w)?`<mark>${esc(p)}</mark>`:esc(p)}).join("")}
 function snip(t,n){t=String(t);return t.length>n?t.slice(0,n).replace(/\s+\S*$/,"")+"…":t}
-function flash(el){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");el.scrollIntoView({behavior:"smooth",block:"center"})}
+function flash(el){const pg=el.closest(".page");if(pg&&!pg.classList.contains("cur"))showPage(pg.id);el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");el.scrollIntoView({behavior:"smooth",block:"center"})}
 function go(d){gres.classList.remove("on");
   if(d.k==="q"){qs.value="";qCat="All";qchips.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="All"));renderQ();const el=qlist.querySelector(`[data-i="${d.i}"]`);if(el){el.classList.add("show");const p=el.querySelector(".peek");if(p)p.textContent="Hide answer";flash(el)}}
   else if(d.k==="t"){const el=document.querySelector(`.topic[data-k="${d.i}"]`);if(el){el.open=true;flash(el)}}
@@ -729,6 +767,34 @@ days.addEventListener("change",e=>{const i=e.target.dataset.i;doneD[i]=e.target.
 
 document.getElementById("qn").textContent=Q.length;
 document.getElementById("copyall").addEventListener("click",async e=>{const t=Q.map((x,i)=>`Q${i+1}. ${x[1]}\n${x[2]}`).join("\n\n");try{await navigator.clipboard.writeText(t);e.target.textContent="Copied"}catch(err){e.target.textContent="Copy blocked here"}setTimeout(()=>e.target.textContent="Copy all answers",2000)});
+
+/* pages: one section at a time, chosen by the address hash */
+const PAGES=[...document.querySelectorAll(".page")].map(p=>p.id);
+const PNAME={};document.querySelectorAll("#pages a").forEach(a=>PNAME[a.dataset.p]=a.textContent);
+let quiet=false;
+function route(){let id=(location.hash||"").slice(1);if(!PAGES.includes(id))id="practice";
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("cur",p.id===id));
+  document.querySelectorAll("#pages a").forEach(a=>{const on=a.dataset.p===id;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  const i=PAGES.indexOf(id),pv=document.getElementById("pgprev"),nx=document.getElementById("pgnext");
+  if(i>0){pv.hidden=false;pv.href="#"+PAGES[i-1];pv.textContent="Back: "+PNAME[PAGES[i-1]]}else pv.hidden=true;
+  if(i<PAGES.length-1){nx.hidden=false;nx.href="#"+PAGES[i+1];nx.textContent="Next: "+PNAME[PAGES[i+1]]}else nx.hidden=true;
+  const on=document.querySelector("#pages a.on"),pn=document.getElementById("pages");if(on&&pn.scrollWidth>pn.clientWidth)pn.scrollLeft=on.offsetLeft-16;
+  return id}
+function showPage(id){quiet=true;if(location.hash!=="#"+id)location.hash=id;route();setTimeout(()=>{quiet=false},50)}
+window.addEventListener("hashchange",()=>{route();if(!quiet)window.scrollTo(0,0)});
+route();
+
+/* light and dark switch, remembered in this browser */
+const RT=document.documentElement,thb=document.getElementById("theme");
+const ICON={moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',sun:'<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>'};
+const effTheme=()=>RT.dataset.theme==="dark"||RT.dataset.theme==="light"?RT.dataset.theme:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+function themeLabel(){const d=effTheme()==="dark";document.getElementById("themeicon").innerHTML=d?ICON.sun:ICON.moon;document.getElementById("themelabel").textContent=d?"Light mode":"Dark mode"}
+const savedTheme=store.get("theme",null);if(savedTheme)RT.dataset.theme=savedTheme;
+thb.addEventListener("click",()=>{const t=effTheme()==="dark"?"light":"dark";store.set("theme",t);RT.dataset.theme=t;themeLabel()});
+const themeObs=new MutationObserver(()=>{const p=store.get("theme",null);if(p&&RT.dataset.theme!==p)RT.dataset.theme=p;themeLabel()});
+themeObs.observe(RT,{attributes:true,attributeFilter:["data-theme"]});
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",themeLabel)}catch(e){}
+themeLabel();
 saveNote();
 renderQ();drill();stats();
 try{const j=sessionStorage.getItem("plaksha_jump");if(j){sessionStorage.removeItem("plaksha_jump");setTimeout(()=>{const box=document.querySelector(`[data-key="${CSS.escape(j)}"]`);const el=box&&(box.closest(".q")||box.closest(".ec"));if(el){el.classList.add("show");flash(el)}},300)}}catch(e){}
