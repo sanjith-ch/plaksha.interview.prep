@@ -77,6 +77,13 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 #theme{width:100%;display:flex;gap:8px;align-items:center;justify-content:center;background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#fff}
 #theme:hover{background:rgba(255,255,255,.1)}
 #theme svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.sw{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.sw .swlab{font-size:13px;font-weight:700;color:#9fd3d4}
+.sw .swt{font-size:34px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
+.sw .swt.run{color:var(--amber)}
+.sw .swb{display:flex;gap:8px}
+.sw button{flex:1;min-height:38px;padding:4px 10px;font-size:14px;background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#fff}
+.sw button.go{background:var(--amber);border-color:var(--amber);color:#333}
 .sbfoot small{color:#b9dcdd;font-size:13px;line-height:1.4}
 .page{display:none}
 .page.cur{display:block}
@@ -87,7 +94,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .pager .nx{margin-left:auto;background:var(--clay);color:#fff}
 .flash{animation:fl 1.6s ease}
 @keyframes fl{0%,40%{box-shadow:0 0 0 4px var(--amber)}100%{box-shadow:0 0 0 0 transparent}}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.sb{position:static;height:auto;padding:14px 16px;gap:12px}.pages{flex-direction:row;align-items:center;overflow-x:auto;padding-bottom:2px}.pages a{flex:none}.pages .grp{flex:none;padding:0 4px 0 12px;white-space:nowrap}.pages .grp:first-child{padding-left:0}.sbfoot{margin-top:0;flex-direction:row;align-items:center}.sbfoot small{display:none}#theme{width:auto}}
+@media(max-width:900px){.sbfoot{flex-wrap:wrap}.sw{flex-direction:row;align-items:center;flex:1 1 auto}.sw .swt{font-size:24px}.sw .swb{flex:none}.sw button{flex:none}.app{grid-template-columns:minmax(0,1fr)}.sb{position:static;height:auto;padding:14px 16px;gap:12px}.pages{flex-direction:row;align-items:center;overflow-x:auto;padding-bottom:2px}.pages a{flex:none}.pages .grp{flex:none;padding:0 4px 0 12px;white-space:nowrap}.pages .grp:first-child{padding-left:0}.sbfoot{margin-top:0;flex-direction:row;align-items:center}.sbfoot small{display:none}#theme{width:auto}}
 </style>
 <div class="app">
 <aside class="sb" aria-label="Pages">
@@ -115,6 +122,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
     <a href="#sources" data-p="sources" data-name="Sources">Sources</a>
   </nav>
   <div class="sbfoot">
+    <div class="sw" role="timer" aria-label="Stopwatch"><span class="swlab">Stopwatch</span><span class="swt" id="swt">0:00</span><div class="swb"><button type="button" class="go" id="swgo">Start</button><button type="button" id="swreset">Reset</button></div></div>
     <button type="button" id="theme" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" id="themeicon"></svg><span id="themelabel">Dark mode</span></button>
     <small>Press slash to search from anywhere.</small>
   </div>
@@ -831,6 +839,14 @@ const themeObs=new MutationObserver(()=>{const p=store.get("theme",null);if(p&&R
 themeObs.observe(RT,{attributes:true,attributeFilter:["data-theme"]});
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",themeLabel)}catch(e){}
 themeLabel();
+
+/* sidebar stopwatch */
+let swStart=0,swAcc=0,swTick=null;
+const swT=document.getElementById("swt"),swGo=document.getElementById("swgo");
+function swFmt(ms){const s=Math.floor(ms/1000),m=Math.floor(s/60);return m+":"+String(s%60).padStart(2,"0")}
+function swShow(){swT.textContent=swFmt(swAcc+(swTick?Date.now()-swStart:0))}
+swGo.addEventListener("click",()=>{if(swTick){swAcc+=Date.now()-swStart;clearInterval(swTick);swTick=null;swGo.textContent="Resume";swT.classList.remove("run")}else{swStart=Date.now();swTick=setInterval(swShow,250);swGo.textContent="Pause";swT.classList.add("run")}swShow()});
+document.getElementById("swreset").addEventListener("click",()=>{clearInterval(swTick);swTick=null;swAcc=0;swGo.textContent="Start";swT.classList.remove("run");swShow()});
 
 /* hide and show the sidebar, remembered in this browser */
 const APP=document.querySelector(".app");
